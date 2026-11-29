@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nana</title>
+<meta name="description" content="ゲーム実況と配信のNANA。ゲームイベントコミュニティ、PLAY GAMEも運営中。">
+<meta property="og:title" content="NANA">
+<meta property="og:description" content="ゲーム実況と配信のNANA。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./mood.css">
+<link rel="icon" href="./assets/favicon.png">
+<meta property="og:image" content="./assets/nana-icon.jpg">
+<script>(()=>{const d=document.documentElement;d.classList.add('js');try{const t=localStorage.getItem('nana-theme')||'dark';d.dataset.theme=t}catch(e){d.dataset.theme='dark'}try{if(!sessionStorage.getItem('nana-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');sessionStorage.setItem('nana-seen','1')}}catch(e){}})()</script>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><span class="loader__mark">Nana</span><span class="loader__x">x_x</span></div>
+<a class="skip" href="#main">本文へ</a>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="jelly-text" x="-10%" y="-20%" width="120%" height="150%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="soft"/>
+    <feSpecularLighting in="soft" surfaceScale="7" specularConstant="1.2" specularExponent="22" result="shine"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+    <feComposite in="shine" in2="SourceAlpha" operator="in" result="shineIn"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="edge"/>
+    <feComposite in="SourceGraphic" in2="shineIn" operator="arithmetic" k1="0" k2="0.92" k3="0.95" k4="0"/>
+  </filter>
+</svg>
+<div class="stage-bg" aria-hidden="true">
+  <img class="stage-bg__ghost" src="./assets/nana-cutout.webp" width="1200" height="1200" alt="">
+  <p class="stage-bg__word">NANA</p>
+</div>
+<canvas class="dust" data-sparkle="page" aria-hidden="true"></canvas>
+
+<div class="shell">
+  <header class="bar">
+    <a class="bar__mark" href="#home" data-go-view="home" aria-label="Nana ホームへ">Nana</a>
+    <a class="live-pill" href="#now" data-go-view="now" data-live-pill hidden><span class="live-pill__ring" aria-hidden="true"></span><span data-live-pill-text>配信中</span></a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="ダークモードに切り替え"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く"><i></i><i></i><i></i><span class="burger__dot" data-burger-dot hidden></span></button>
+  </header>
+
+  <nav class="menu" id="site-menu" aria-label="メニュー" data-menu-panel>
+    <ul class="menu__list" data-menu>
+        <li><a href="#home" data-go-view="home"><span class="menu__en">Home</span><span class="menu__label">ホーム</span></a></li>
+        <li><a href="#now" data-go-view="now"><span class="menu__en">On air</span><span class="menu__label">配信</span><span class="menu__now" data-menu-now="live" hidden>配信中</span></a></li>
+        <li><a href="#profile" data-go-view="profile"><span class="menu__en">Profile</span><span class="menu__label">プロフィール</span></a></li>
+        <li><a href="#qa" data-go-view="qa"><span class="menu__en">Q&amp;A</span><span class="menu__label">質問</span></a></li>
+        <li><a href="#pg" data-go-view="pg"><span class="menu__en">PLAY GAME</span><span class="menu__label">ゲームイベント</span><span class="menu__now" data-menu-now="event" hidden>イベント中</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="views" id="main">
+    <section class="view view--home" id="home" aria-labelledby="hero-title" data-view>
+      <figure class="home__chara"><canvas class="hero-sparkle" data-sparkle="hero" aria-hidden="true"></canvas><div class="kv__tilt"><img src="./assets/nana-cutout.webp" width="1200" height="1200" alt="NANA。紫の髪に×の瞳、頬に絆創膏、黒い上着" fetchpriority="high"></div></figure>
+      <div class="home__copy">
+        <h1 class="kv__mark" id="hero-title" data-split>Nana</h1>
+        <div class="kv__actions">
+          <a class="btn" data-link="youtube" href="https://www.youtube.com/@7x_x7x_x7">YouTube</a>
+          <a class="btn btn--glass" data-link="twitch" href="https://www.twitch.tv/nana_7x_x_">Twitch</a>
+          <a class="btn btn--glass" data-link="x" href="https://x.com/7x_x7x_x7">X</a>
+          <a class="btn btn--glass" data-link="tiktok" href="https://www.tiktok.com/@7x_x7x_x7x_x7">TikTok</a>
+        </div>
+      </div>
+      <section class="home__sec" id="news" aria-labelledby="news-title">
+        <header class="head" data-sec="01">
+          <h2 id="news-title" class="head__en" data-split>News</h2>
+          <p class="head__ja">お知らせ</p>
+        </header>
+        <ol class="news" data-news></ol>
+      </section>
+      <section class="home__sec" id="links" aria-labelledby="links-title">
+        <header class="head" data-sec="02">
+          <h2 id="links-title" class="head__en" data-split>Links</h2>
+        </header>
+      <div class="support__ways">
+        <div class="way way--plans glass">
+          <span class="way__name">継続支援</span>
+          <span class="way__desc">pixivFANBOXで、月700円の支援</span>
+          <span class="way__plans"><a class="btn" data-link="fanbox" href="https://x-x7x-x7x-x.fanbox.cc/" target="_blank" rel="noopener">FANBOXへ</a></span>
+        </div>
+        <div class="way way--plans glass">
+          <span class="way__name">単発支援</span>
+          <span class="way__desc">OFUSEで、メッセージと一緒に一回だけ</span>
+          <span class="way__plans"><a class="btn" data-link="ofuse" href="https://ofuse.me/c896d9f3" target="_blank" rel="noopener">OFUSEへ</a></span>
+        </div>
+      </div>
+      <p class="support__free">いつも応援ありがとう</p>
+      <div class="links">
+    <div class="foot__cols links__cols">
+      <div><h3>SNS</h3><ul><li><a data-link="youtube" href="https://www.youtube.com/@7x_x7x_x7">YouTube</a></li><li><a data-link="twitch" href="https://www.twitch.tv/nana_7x_x_">Twitch</a></li><li><a data-link="tiktok" href="https://www.tiktok.com/@7x_x7x_x7x_x7">TikTok</a></li><li><a data-link="x" href="https://x.com/7x_x7x_x7">X</a></li></ul></div>
+      <div><h3>PLAY&nbsp;GAME</h3><ul><li><a data-link="pgDiscord" href="https://discord.gg/gUxwKkU7ua">Discordサーバー</a></li><li><a data-link="pgSite" href="https://nana7x-x.github.io/playgame-site/">公式HP</a></li></ul></div>
+      <div><h3>そのほか</h3><ul><li><a data-link="contact" href="https://forms.gle/y216PBJ9br1rKeBdA">お問い合わせ</a></li></ul></div>
+    </div>
+      </div>
+      </section>
+    </section>
+
+
+    <section class="view" id="now" aria-labelledby="now-title" data-view>
+      <header class="head" data-sec="03">
+        <h2 id="now-title" class="head__en" data-split>Now on air</h2>
+        <p class="head__ja">いまの配信と、最新の動画</p>
+      </header>
+      <div class="onair">
+        <a class="onair__screen hud-host" data-latest-link data-link="youtube" href="https://www.youtube.com/@7x_x7x_x7">
+          <figure class="onair__frame" data-slot="latest" data-alt="最新の動画のサムネイル">
+            <span class="onair__stand">配信中はその配信、それ以外は最新の動画がここに出ます</span>
+          </figure>
+          <span class="onair__badge" data-onair-badge>最新の動画</span>
+          <span class="hud" aria-hidden="true"></span>
+        </a>
+        <div class="onair__info">
+          <p class="onair__title" data-latest-title>最新の動画</p>
+          <p class="onair__updated" data-updated></p>
+          <div class="channels">
+            <article class="channel" data-channel="youtube">
+              <div class="channel__top"><h3>YouTube</h3><span class="state" data-state>おやすみ中</span></div>
+              <p class="channel__title" data-title>いまは配信していません。</p>
+              <dl class="channel__stats">
+                <div hidden><dt>登録者</dt><dd class="num" data-stat="subscribers"></dd></div>
+                <div hidden><dt>いま見ている人</dt><dd class="num" data-stat="viewers"></dd></div>
+              </dl>
+              <a class="channel__go" data-link="youtube" data-go href="https://www.youtube.com/@7x_x7x_x7">チャンネルを開く</a>
+            </article>
+            <article class="channel" data-channel="twitch">
+              <div class="channel__top"><h3>Twitch</h3><span class="state" data-state>おやすみ中</span></div>
+              <p class="channel__title" data-title>いまは配信していません。</p>
+              <dl class="channel__stats">
+                <div hidden><dt>フォロワー</dt><dd class="num" data-stat="followers"></dd></div>
+                <div hidden><dt>いま見ている人</dt><dd class="num" data-stat="viewers"></dd></div>
+              </dl>
+              <a class="channel__go" data-link="twitch" data-go href="https://www.twitch.tv/nana_7x_x_">チャンネルを開く</a>
+            </article>
+          </div>
+        </div>
+      </div>
+      <details class="rules" open>
+        <summary>配信でのお願い</summary>
+        <ol>
+          <li>コメントはみんなが見ているので、誰かが嫌な気持ちになる言葉や誹謗中傷はやめてね。</li>
+          <li>ほかの配信者さんの名前や話題は、配信で話に出ているときだけにしてね。</li>
+          <li>ゲームのネタバレや指示コメントは、こっちから聞いたときだけでお願い。</li>
+          <li>個人情報（本名・住所・学校や職場など）は、自分のも他の人のも書かないでね。</li>
+          <li>同じコメントの連投や、関係ない宣伝・URLの貼り付けはなしで。</li>
+          <li>リスナーさん同士のケンカや、注意されている人への言い合いはしないでね。気になるコメントは反応せずにスルーでお願い。</li>
+          <li>切り抜きは大歓迎。概要欄に元の配信のリンクを貼ってね。</li>
+          <li>ルールが守られないときは、コメントの削除やブロックをすることがあります。</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="view" id="profile" aria-labelledby="profile-title" data-view>
+      <header class="head" data-sec="04">
+        <h2 id="profile-title" class="head__en" data-split>Profile</h2>
+        <p class="head__ja">プロフィール</p>
+      </header>
+      <div class="frame">
+        <div class="profile__text">
+          <p class="profile__name">Nana</p>
+          <p class="profile__kana">なな</p>
+          <dl class="spec">
+            <div><dt>髪の色</dt><dd><span class="swatch" aria-hidden="true"></span>#563B6F</dd></div>
+            <div><dt>誕生日</dt><dd>11月7日</dd></div>
+            <div><dt>身長</dt><dd>160cm</dd></div>
+          </dl>
+          <p class="profile__body">ゲームの中で迷子になったまま、こっちの世界に居ついた女の子。×の瞳は、何度やられても笑って起き上がってきた証。ひとりで遊ぶより、みんなで騒ぐほうが好きで、遊び場「PLAY&nbsp;GAME」までつくってしまった。</p>
+          <ul class="sns">
+            <li><a data-link="youtube" href="https://www.youtube.com/@7x_x7x_x7">YouTube</a></li>
+            <li><a data-link="twitch" href="https://www.twitch.tv/nana_7x_x_">Twitch</a></li>
+            <li><a data-link="x" href="https://x.com/7x_x7x_x7">X</a></li>
+            <li><a data-link="tiktok" href="https://www.tiktok.com/@7x_x7x_x7x_x7">TikTok</a></li>
+          </ul>
+        </div>
+        <div class="outfits" aria-roledescription="カルーセル" aria-label="衣装">
+          <ul class="outfits__track" data-outfits>
+            <li class="outfits__item"><figure class="outfits__art" data-slot="outfit-1" data-alt="NANA、いつもの姿"><img src="./assets/nana-cutout.webp" width="1200" height="1200" alt="NANA、いつもの姿" loading="lazy"></figure><p class="outfits__name">いつもの</p></li>
+            <li class="outfits__item"><figure class="outfits__art" data-slot="outfit-2" data-alt="NANAの立ち絵、衣装2"><span class="outfits__stand">衣装 2（準備中）</span></figure><p class="outfits__name">衣装2</p></li>
+            <li class="outfits__item"><figure class="outfits__art" data-slot="outfit-3" data-alt="NANAの立ち絵、衣装3"><span class="outfits__stand">衣装 3（準備中）</span></figure><p class="outfits__name">衣装3</p></li>
+          </ul>
+          <div class="outfits__ctrl">
+            <button class="round" type="button" data-outfit-prev aria-label="前の衣装"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <p class="outfits__count" data-outfit-count aria-live="polite">1 / 3</p>
+            <button class="round" type="button" data-outfit-next aria-label="次の衣装"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="qa" aria-labelledby="qa-title" data-view>
+      <header class="head" data-sec="05">
+        <h2 id="qa-title" class="head__en" data-split>Q&amp;A</h2>
+        <p class="head__ja">気になることを聞いてみて。答えがあればNANAが返します</p>
+      </header>
+      <div class="qa__in">
+        <form class="ask glass" data-ask>
+          <span class="hud" aria-hidden="true"></span>
+          <label class="ask__label" for="ask-input">NANAに聞く</label>
+          <div class="ask__row">
+            <input class="peek__input ask__input" id="ask-input" type="text" maxlength="80" placeholder="例：好きな食べものは？" autocomplete="off">
+            <button class="btn" type="submit">聞く</button>
+          </div>
+          <p class="ask__answer" data-ask-answer aria-live="polite"></p>
+        </form>
+        <div class="qa__body" data-qa>
+          <div class="qa__list" data-qa-list></div>
+          <button class="btn btn--glass qa__more" type="button" data-qa-more hidden>ほかの質問を見る</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="pg" aria-labelledby="pg-title" data-view>
+      <header class="head" data-sec="06">
+        <h2 id="pg-title" class="head__en" data-split>PLAY GAME</h2>
+        <p class="head__ja">遊ぶ場所も、つくってます</p>
+      </header>
+      <div class="pg__in">
+        <p class="pg__copy">PLAY&nbsp;GAMEは、ゲームイベントに気軽に参加できるDiscordコミュニティ。VALORANT、Apex、OWを中心に、大会も交流会もやっています。配信していなくても参加できます。次のイベントはこちら。</p>
+        <article class="ticket" aria-labelledby="pg-next" data-nudge>
+          <span class="hud hud--ink" aria-hidden="true"></span>
+          <h3 class="ticket__name" id="pg-next" data-pg="name">PGP VALORANT LEAGUE 01</h3>
+          <dl class="ticket__meta">
+            <div><dt>日程</dt><dd data-pg="date">2027年1月23日・24日</dd></div>
+            <div><dt>形式</dt><dd data-pg="format">8チーム総当たり、2日間</dd></div>
+          </dl>
+          <div class="ticket__actions">
+            <a class="btn btn--glass" data-link="pgDiscord" href="https://discord.gg/gUxwKkU7ua">サーバーに参加</a>
+            <a class="text-link" data-link="pgSite" href="https://nana7x-x.github.io/playgame-site/">公式HPで詳しく</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="statusbar">
+    <p class="statusbar__live" style="visibility:hidden"><span class="statusbar__dot" aria-hidden="true"></span><span data-status-line></span></p>
+    <button class="motion-toggle" type="button" data-motion aria-pressed="false">動きを止める</button>
+    <p class="statusbar__copy">© 2026 NANA</p>
+  </footer>
+</div>
+
+<div class="wipe" aria-hidden="true"><i></i><i></i></div>
+<div class="peek" data-peek aria-hidden="true">
+  <div class="peek__bubble glass" role="dialog" aria-label="NANAとおしゃべり">
+    <button class="peek__close" type="button" data-peek-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <p class="peek__say" data-say aria-live="polite"></p>
+    <div class="peek__choices" data-choices></div>
+  </div>
+  <img class="peek__art" data-peek-art src="./assets/nana-cutout.webp" width="1200" height="1200" alt="">
+</div>
+
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

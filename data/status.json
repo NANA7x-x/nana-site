@@ -1,0 +1,26 @@
+{
+  "updatedAt": null,
+  "youtube": {
+    "live": false,
+    "liveTitle": null,
+    "liveUrl": null,
+    "liveVideoId": null,
+    "viewers": null,
+    "subscribers": null,
+    "members": null,
+    "latestVideo": {
+      "id": null,
+      "title": null
+    }
+  },
+  "twitch": {
+    "live": false,
+    "liveTitle": null,
+    "viewers": null,
+    "followers": null,
+    "subs": null
+  },
+  "tiktok": {
+    "followers": null
+  }
+}

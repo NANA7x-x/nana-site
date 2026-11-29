@@ -1,0 +1,168 @@
+{
+  "_note": "のぞき込みのときの会話。openers からランダムに1つ。choices の next は nodes の名前、href はリンク先。input: true のノードは自由に質問を書ける欄が出て、Q&A（data/qa.json）の答えから近いものを返します。morning は朝5時〜10時だけ出る最初のひとこと。 live は配信中のときだけ最初に出ます。 greet はあいさつ（こんにちは、やほー など）を書かれたときの返事。",
+  "openers": [
+    "start",
+    "start2",
+    "start3"
+  ],
+  "morning": "morning",
+  "nomatch": "それはまたこんどね。どうしても気になったら、お問い合わせかXで聞いてみて",
+  "nodes": {
+    "start": {
+      "say": "なーにしてるの？",
+      "choices": [
+        {
+          "label": "ページ見てた",
+          "next": "look"
+        },
+        {
+          "label": "ななさんに会いに来た",
+          "next": "meet"
+        },
+        {
+          "label": "聞きたいことがある",
+          "next": "ask"
+        }
+      ]
+    },
+    "start2": {
+      "say": "まあまあまあまあ……ちょっと休憩？",
+      "choices": [
+        {
+          "label": "うん、休憩中",
+          "next": "rest"
+        },
+        {
+          "label": "見てるだけ",
+          "next": "look"
+        }
+      ]
+    },
+    "start3": {
+      "say": "何か気になることある？",
+      "choices": [
+        {
+          "label": "聞いてみる",
+          "next": "ask"
+        },
+        {
+          "label": "特にない",
+          "next": "nothing"
+        }
+      ]
+    },
+    "morning": {
+      "say": "おっはよん。朝って静かで好きなんだよね",
+      "choices": [
+        {
+          "label": "おはよう",
+          "next": "meet"
+        },
+        {
+          "label": "眠い……",
+          "next": "sleepy"
+        }
+      ]
+    },
+    "look": {
+      "say": "ゆっくり見てってね。何か気になることある？",
+      "choices": [
+        {
+          "label": "聞いてみる",
+          "next": "ask"
+        },
+        {
+          "label": "プロフィールを見る",
+          "href": "#profile"
+        },
+        {
+          "label": "大丈夫",
+          "next": "bye"
+        }
+      ]
+    },
+    "meet": {
+      "say": "そうなんだ。何か気になることある？",
+      "choices": [
+        {
+          "label": "聞いてみる",
+          "next": "ask"
+        },
+        {
+          "label": "プロフィールを見る",
+          "href": "#profile"
+        },
+        {
+          "label": "またね",
+          "next": "bye"
+        }
+      ]
+    },
+    "ask": {
+      "say": "なんでも聞いてね",
+      "input": true
+    },
+    "more": {
+      "say": "ほかにも気になることある？",
+      "choices": [
+        {
+          "label": "聞いてみる",
+          "next": "ask"
+        },
+        {
+          "label": "またね",
+          "next": "bye"
+        }
+      ]
+    },
+    "nothing": {
+      "say": "そっか。じゃあ、ちょっとだけ一緒にいよ",
+      "choices": [
+        {
+          "label": "うん",
+          "next": "bye"
+        }
+      ]
+    },
+    "rest": {
+      "say": "休憩だいじ。いってらっしゃい",
+      "choices": [
+        {
+          "label": "ありがとう",
+          "next": "bye"
+        }
+      ]
+    },
+    "sleepy": {
+      "say": "日の光あびると、ちょっと元気になるよ",
+      "choices": [
+        {
+          "label": "やってみる",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "say": "またね",
+      "choices": []
+    },
+    "live": {
+      "say": "いま配信してるよ。のぞいてく？",
+      "choices": [
+        {
+          "label": "配信を見る",
+          "href": "{live}"
+        },
+        {
+          "label": "あとで",
+          "next": "bye"
+        }
+      ]
+    },
+    "nightbye": {
+      "say": "おやすみーん",
+      "choices": []
+    }
+  },
+  "greet": "やほー。何か気になることある？"
+}

@@ -1,0 +1,40 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1320px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(98.5% 0.01 330); --color-paper-2: oklch(95.5% 0.025 322); --color-paper-3: oklch(91% 0.045 315);
+  --color-ink: oklch(30% 0.08 300); --color-ink-2: oklch(42% 0.07 305); --color-muted: oklch(52% 0.05 310);
+  --color-rule: oklch(88% 0.035 315); --color-key-black: oklch(28% 0.06 300); --color-violet: oklch(68% 0.14 300); --color-hair: oklch(38% 0.08 305); --color-lilac: oklch(86% 0.07 312); --color-live: oklch(56% 0.2 352); --color-live-ink: oklch(99% 0.005 330);
+  --color-shine: oklch(99.5% 0.004 330); --color-frost: oklch(93% 0.05 352); --holo-opacity: 0.3; --holo-filter: none; --veil: 45%; --color-ice: oklch(84% 0.07 235); --color-jelly-pink: oklch(55% 0.17 298); --color-jelly-violet: oklch(62% 0.2 352); --color-shadow: oklch(62% 0.12 315);
+  --color-accent: oklch(58% 0.17 300); --color-accent-ink: oklch(99% 0.006 320); --color-focus: oklch(50% 0.2 300); --color-glow: oklch(84% 0.09 352); --color-edge: oklch(72% 0.12 310); --color-rim: oklch(99.5% 0.004 330); --color-rim-out: oklch(42% 0.14 300);
+  --font-display: "M PLUS Rounded 1c", "Zen Maru Gothic", sans-serif; --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; --font-outlier: var(--font-body); --font-pop: "Mochiy Pop One", var(--font-display);
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
+}
+/* lilac side: the PLAY GAME band, a softer jelly */
+.is-violet {
+  --color-paper: oklch(90% 0.055 310); --color-paper-2: oklch(86% 0.07 310); --color-paper-3: oklch(82% 0.08 310);
+  --color-ink: oklch(28% 0.08 300); --color-ink-2: oklch(36% 0.08 302); --color-muted: oklch(44% 0.07 305);
+  --color-rule: oklch(78% 0.07 310);
+}
+
+/* dark: the same jelly at night */
+:root[data-theme="dark"] {
+  --color-paper: oklch(16% 0.03 300); --color-paper-2: oklch(21% 0.045 300); --color-paper-3: oklch(27% 0.06 300);
+  --color-ink: oklch(95% 0.02 320); --color-ink-2: oklch(85% 0.04 315); --color-muted: oklch(71% 0.05 310);
+  --color-rule: oklch(34% 0.06 300); --color-key-black: oklch(12% 0.03 300); --color-violet: oklch(62% 0.15 300); --color-lilac: oklch(52% 0.12 305);
+  --color-shadow: oklch(8% 0.03 300); --color-frost: oklch(36% 0.12 300); --color-accent: oklch(76% 0.15 352); --color-accent-ink: oklch(24% 0.08 350); --color-glow: oklch(55% 0.14 305); --color-edge: oklch(66% 0.14 320); --color-rim: oklch(18% 0.04 300); --color-rim-out: oklch(82% 0.1 330); --color-ice: oklch(60% 0.09 235);
+  --color-jelly-pink: oklch(76% 0.17 352); --color-jelly-violet: oklch(78% 0.13 300); --color-focus: oklch(80% 0.14 352);
+  --holo-opacity: 0.5; --holo-filter: none; --veil: 35%;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .is-violet {
+  --color-paper: oklch(25% 0.08 300); --color-paper-2: oklch(29% 0.09 300); --color-paper-3: oklch(33% 0.1 300);
+  --color-ink: oklch(95% 0.02 320); --color-ink-2: oklch(86% 0.04 315); --color-muted: oklch(76% 0.05 310); --color-rule: oklch(40% 0.08 300);
+}
