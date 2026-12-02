@@ -1,0 +1,38 @@
+name: 配信状況と登録者数を更新
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # 10分ごと（GitHubの都合で少し遅れることがあります）
+  workflow_dispatch:          # Actions タブから手動でも実行できる
+  repository_dispatch:        # Zapier などから「今すぐ更新して」と呼べる
+    types: [refresh-status]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/update-status.mjs
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      - name: 変わっていたらコミット
+        run: |
+          if ! git diff --quiet data/status.json; then
+            git config user.name "nana-site-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/status.json
+            git commit -m "配信状況を更新"
+            git push
+          fi
