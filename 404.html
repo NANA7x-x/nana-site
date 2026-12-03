@@ -61,7 +61,6 @@
     mix-blend-mode: screen;
     opacity: 0.95;
     /* 風で毛が波打つ変形（SVG乱流フィルタ・固定）＋レイヤー全体の滑らかな揺れ */
-    filter: url(#furWind);
     will-change: transform;
     animation: sway 7s ease-in-out infinite alternate;
     /* 外側へ向かってグラデーションで消す（ラインは無し、柄だけ） */
@@ -74,6 +73,10 @@
       transparent 0%, #000 12%, #000 88%, transparent 100%
     );
   }
+
+  /* 毛が波打つSVGフィルタは、きちんと描けるブラウザ（Chrome系・Firefox）だけに付ける。
+     iPhone／MacのSafariはこのフィルタを付けると柄ごと消えることがあるため外す */
+  .fur-wind .band-inner { filter: url(#furWind); }
 
   /* 風のきらめき：同じ毛並みを薄く重ねて、ゆっくり流す */
   .band-inner::after {
@@ -269,6 +272,7 @@
 </style>
 </head>
 <body>
+  <script>(()=>{const u=navigator.userAgent;const webkitOnly=/AppleWebKit/.test(u)&&!/Chrome|Chromium|Edg|OPR|Android/.test(u)||/iP(hone|ad|od)/.test(u);if(!webkitOnly)document.documentElement.classList.add('fur-wind')})()</script>
   <!-- 風で毛皮が波打つためのSVGフィルタ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
