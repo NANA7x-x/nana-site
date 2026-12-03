@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T00:59:03.411Z",
+  "updatedAt": "2026-12-03T01:25:43.681Z",
   "youtube": {
     "live": false,
     "liveTitle": null,
@@ -17,10 +17,10 @@
     "live": false,
     "liveTitle": null,
     "viewers": null,
-    "followers": null,
+    "followers": 1,
     "subs": null
   },
   "tiktok": {
-    "followers": null
+    "followers": 1884
   }
 }
