@@ -63,7 +63,7 @@
     // PLAY GAME：シートから読んだ次のイベント（status.json の pg）があればそれを出す。なければ config.js の pgNext
     const pg = s.pg && s.pg.name ? s.pg : null;
     if (pg) {
-      const fmt = [pg.game, pg.format].filter(Boolean).join('、');
+      const fmt = String(pg.game || '').split(/\s*[／/]\s*/).filter(Boolean).join('、');
       $$('[data-pg]').forEach((el) => { const v = { name: pg.name, date: pg.date, format: fmt || '詳しくはサーバーで' }[el.dataset.pg]; if (v) el.textContent = v; });
     }
     const span = pg ? { start: pg.start, end: pg.end } : cfg.pgNext;
