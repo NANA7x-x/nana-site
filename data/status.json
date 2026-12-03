@@ -1,16 +1,16 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-03T00:59:03.411Z",
   "youtube": {
     "live": false,
     "liveTitle": null,
     "liveUrl": null,
     "liveVideoId": null,
     "viewers": null,
-    "subscribers": null,
+    "subscribers": 210,
     "members": null,
     "latestVideo": {
-      "id": null,
-      "title": null
+      "id": "dHYmVtKOqHg",
+      "title": "【OW】-8/50win-【NANA】"
     }
   },
   "twitch": {
