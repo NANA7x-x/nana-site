@@ -363,3 +363,8 @@ body.is-peeking .peek-call { opacity: 0; pointer-events: none; }
   .nbub[data-mode="hero"] { left: 2%; top: 2%; width: min(280px, 88vw); }
 }
 @media (prefers-reduced-motion: reduce) { .nbub { animation: none; } .home__chara.is-talking .kv__tilt { animation: none; } }
+
+/* page change: the same heart stinger as the stream */
+.stinger { position: fixed; inset: 0; z-index: 90; width: 100vw; height: 100vh; object-fit: cover; pointer-events: none; opacity: 0; visibility: hidden; }
+.stinger.is-on { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .stinger { display: none; } }

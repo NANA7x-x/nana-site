@@ -462,6 +462,12 @@
     const cur = menuList && $('a[aria-current="page"]', menuList); if (!cur) return;
     menuList.style.setProperty('--cursor-y', `${cur.offsetTop}px`); menuList.style.setProperty('--cursor-h', `${cur.offsetHeight}px`);
   };
+  const isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  const stingerEl = $('[data-stinger]');
+  const stinger = stingerEl && !isSafari && stingerEl.canPlayType('video/webm; codecs="vp9"') ? stingerEl : null;
+  if (stingerEl && !stinger) stingerEl.remove();
+  let stingerT = 0;
+  stinger?.addEventListener('ended', () => stinger.classList.remove('is-on'));
   const showView = (id, animate) => {
     // a hash can name a view (#profile) or a part inside one (#news, #links on home)
     const el = id ? document.getElementById(id) : null;
@@ -477,7 +483,14 @@
       const h = $('h1, h2', target); if (animate && h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       document.title = target.id === 'home' ? 'Nana' : `${(h && (h.getAttribute('aria-label') || h.textContent)) || ''}｜NANA`;
     };
-    if (animate && wipe && !reduce.matches) { wipe.classList.remove('is-on'); void wipe.offsetWidth; wipe.classList.add('is-on'); setTimeout(swap, 280); setTimeout(() => wipe.classList.remove('is-on'), 700); }
+    // 配信と同じハートのスティンガー。画面が覆われる 0.9 秒で中身を入れ替える
+    // （VP9の透過が使えない Safari などは、今までの斜めのワイプ）
+    if (animate && stinger && !reduce.matches && !document.documentElement.classList.contains('still')) {
+      clearTimeout(stingerT); stinger.currentTime = 0; stinger.classList.add('is-on');
+      const p = stinger.play();
+      if (p && p.catch) p.catch(() => { stinger.classList.remove('is-on'); swap(); });
+      stingerT = setTimeout(swap, 900);
+    } else if (animate && wipe && !reduce.matches) { wipe.classList.remove('is-on'); void wipe.offsetWidth; wipe.classList.add('is-on'); setTimeout(swap, 280); setTimeout(() => wipe.classList.remove('is-on'), 700); }
     else swap();
   };
   const route = (animate) => showView((location.hash || '#home').slice(1), animate);
