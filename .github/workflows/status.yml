@@ -27,12 +27,13 @@ jobs:
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      - run: node scripts/update-news.mjs   # PGの新しいイベント・登録者の節目をお知らせに自動で足す
       - name: 変わっていたらコミット
         run: |
-          if ! git diff --quiet data/status.json; then
+          if ! git diff --quiet data/status.json data/news.json; then
             git config user.name "nana-site-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/status.json
-            git commit -m "配信状況を更新"
+            git add data/status.json data/news.json
+            git commit -m "配信状況・お知らせを自動更新"
             git push
           fi
