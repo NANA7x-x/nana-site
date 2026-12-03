@@ -368,3 +368,7 @@ body.is-peeking .peek-call { opacity: 0; pointer-events: none; }
 .stinger { position: fixed; inset: 0; z-index: 90; width: 100vw; height: 100vh; object-fit: cover; pointer-events: none; opacity: 0; visibility: hidden; }
 .stinger.is-on { opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .stinger { display: none; } }
+
+.nbub__say { white-space: pre-line; }
+.nbub.is-thanks .nbub__form, .nbub.is-thanks .nbub__you { display: none; }
+.nbub.is-thanks .nbub__say { margin-bottom: 0; }

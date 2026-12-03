@@ -349,14 +349,16 @@
     if (chara && 'IntersectionObserver' in window) new IntersectionObserver((es) => { heroSeen = es.some((x) => x.isIntersecting); syncArt(); }, { threshold: 0.25 }).observe(chara);
     addEventListener('hashchange', () => setTimeout(syncArt, 350));
 
-    const open = (where, first) => {
+    let thanksT = 0;
+    const open = (where, first, opts = {}) => {
       clearTimeout(leaving); bub.classList.remove('is-leaving'); peek.classList.remove('is-leaving');
       mode = where;
       if (where === 'hero' && chara) { chara.append(bub); chara.classList.add('is-talking'); } else { document.body.append(bub); chara?.classList.remove('is-talking'); }
+      clearTimeout(thanksT); bub.classList.toggle('is-thanks', !!opts.thanks);
       bub.dataset.mode = where; bub.hidden = false; youEl.hidden = true; inp.value = '';
       syncArt(); call?.classList.toggle('is-hidden', where === 'corner');
       type(first || (window.__nanaLive ? 'いま配信してるよ！どうしたの？' : 'どうしたの？'));
-      setTimeout(() => inp.focus({ preventScroll: true }), 250);
+      if (opts.thanks) thanksT = setTimeout(close, 5000); else setTimeout(() => inp.focus({ preventScroll: true }), 250);
     };
     const close = () => {
       if (!mode) return; const was = mode; mode = null; clearInterval(typing);
@@ -386,7 +388,7 @@
       const io = new IntersectionObserver((ents) => {
         if (!ents.some((x) => x.isIntersecting) || mode || document.documentElement.classList.contains('menu-open')) return;
         let seen = false; try { seen = sessionStorage.getItem('nana-bottom') === '1'; sessionStorage.setItem('nana-bottom', '1'); } catch {}
-        io.disconnect(); if (!seen) setTimeout(() => open('corner', '最後まで見てくれてありがとう！どうしたの？'), 400);
+        io.disconnect(); if (!seen) setTimeout(() => open('corner', '最後まで見てくれてありがとう！\nThank you for watching till the end!', { thanks: true }), 400);
       }, { threshold: 0.9 });
       setTimeout(() => io.observe(foot), 1500);
     }
@@ -462,12 +464,70 @@
     const cur = menuList && $('a[aria-current="page"]', menuList); if (!cur) return;
     menuList.style.setProperty('--cursor-y', `${cur.offsetTop}px`); menuList.style.setProperty('--cursor-h', `${cur.offsetHeight}px`);
   };
-  const isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-  const stingerEl = $('[data-stinger]');
-  const stinger = stingerEl && !isSafari && stingerEl.canPlayType('video/webm; codecs="vp9"') ? stingerEl : null;
-  if (stingerEl && !stinger) stingerEl.remove();
-  let stingerT = 0;
-  stinger?.addEventListener('ended', () => stinger.classList.remove('is-on'));
+  // 配信と同じハートのスティンガーを canvas で描く（make_stinger.py と同じ時間・形・色。iPhone でも動く）
+  const stinger = (() => {
+    const cv = $('[data-stinger]'); if (!cv || !cv.getContext) return null;
+    const g = cv.getContext('2d'); const logo = new Image(); logo.src = './assets/stinger-logo.png';
+    const T = { dur: 1.8, inEnd: 0.78, outStart: 1.02, outEnd: 1.76, logoIn: 0.5, logoInDur: 0.24, logoOut: 1.05, logoOutDur: 0.3, rot: 8 };
+    const C = { black: '#0B0612', purple: '#6D28D9', pink: '#FF4FB0', edge: '#FF8FD0', spark: '#FFFFFF', glow: '#FFB3E6' };
+    const N = 180, HX = [], HY = [];
+    for (let i = 0; i < N; i++) { const t = (i / N) * Math.PI * 2; HX.push(16 * Math.sin(t) ** 3); HY.push(-(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))); }
+    const mid = (Math.max(...HY) + Math.min(...HY)) / 2; for (let i = 0; i < N; i++) { HX[i] /= 32; HY[i] = (HY[i] - mid) / 32; }
+    const cl = (x) => Math.max(0, Math.min(1, x)); const sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+    const eio = (x) => { x = cl(x); return x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2; };
+    const back = (x, s = 1.8) => { x = cl(x); return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2; };
+    let W = 0, H = 0, sFull = 0, sMin = 0, stars = [], raf = 0, t0 = 0, onSwap = null, swapped = false;
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sFull = 1.98 * Math.max(W, H * 16 / 9); sMin = 30 * W / 1920;
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      stars = Array.from({ length: Math.round(70 * (W * H) / (1920 * 1080)) + 20 }, () => ({ x: rnd() * W, y: rnd() * H, r: (7 + rnd() * 19) * (rnd() < 0.8 ? 1 : 1.4) * Math.max(0.6, W / 1920), ph: rnd() * 6.28, sp: (0.7 + rnd() * 0.6) * 2.2, rot: rnd() < 0.66 ? 0 : Math.PI / 4 }));
+    };
+    const zoom = (p) => { p = cl(p); return sMin * (sFull / sMin) ** sm(p) * cl(p / 0.12); };
+    const heart = (s, rotDeg) => { const a = rotDeg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a); g.beginPath(); for (let i = 0; i < N; i++) { const x = HX[i] * s, y = HY[i] * s; const X = W / 2 + x * ca - y * sa, Y = H / 2 + x * sa + y * ca; i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.closePath(); };
+    const star = (x, y, r, rot) => { g.beginPath(); for (let i = 0; i < 8; i++) { const an = rot + i * Math.PI / 4, rr = i % 2 ? r * 0.22 : r; g.lineTo(x + rr * Math.cos(an), y + rr * Math.sin(an)); } g.closePath(); g.fill(); };
+    const bg = () => {
+      const gx = 0.65 / W, gy = 0.35 / H, k = 1 / (gx * gx + gy * gy);
+      const lg = g.createLinearGradient(0, 0, gx * k, gy * k); lg.addColorStop(0, C.black); lg.addColorStop(0.55, C.purple); lg.addColorStop(1, C.pink);
+      g.fillStyle = lg; g.fillRect(0, 0, W, H);
+      const rg = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 900 * W / 1920); rg.addColorStop(0, 'rgba(255,79,176,.3)'); rg.addColorStop(1, 'rgba(255,79,176,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    };
+    const frame = (now) => {
+      const t = (now - t0) / 1000;
+      if (!swapped && t >= 0.9) { swapped = true; onSwap && onSwap(); }
+      if (t >= T.dur) { g.clearRect(0, 0, W, H); cv.classList.remove('is-on'); return; }
+      let s, rot, full = false;
+      if (t <= T.inEnd) { const p = t / T.inEnd; s = zoom(p); rot = T.rot * (1 - eio(p)); }
+      else if (t < T.outStart) { full = true; s = sFull; rot = 0; }
+      else { const p = cl((t - T.outStart) / (T.outEnd - T.outStart)); s = zoom(1 - p); rot = -T.rot * eio(p); }
+      g.clearRect(0, 0, W, H);
+      if (s < 1) { raf = requestAnimationFrame(frame); return; }
+      g.save(); if (!full) { heart(s, rot); g.clip(); }
+      bg();
+      // キラキラ
+      g.shadowColor = C.glow; g.shadowBlur = 10;
+      stars.forEach((st) => { let tw = 0.5 + 0.5 * Math.sin(st.ph + t * st.sp * 2 * Math.PI); tw = tw ** 2.5; if (tw < 0.05) return; g.fillStyle = `rgba(255,255,255,${tw})`; star(st.x, st.y, st.r * (0.5 + 0.5 * tw), st.rot); });
+      g.shadowBlur = 0;
+      // ロゴ
+      const pin = (t - T.logoIn) / T.logoInDur, pout = (t - T.logoOut) / T.logoOutDur;
+      const a = eio(pin) * (1 - eio(pout));
+      if (a > 0.003 && logo.complete && logo.naturalWidth) {
+        const sc = (0.6 + 0.4 * back(pin)) * (1 - 0.25 * eio(pout)) * Math.min(W / 1920 * 1.6, 1.1);
+        const lw = logo.naturalWidth * sc, lh = logo.naturalHeight * sc;
+        g.globalAlpha = a; g.drawImage(logo, W / 2 - lw / 2, H / 2 - lh / 2, lw, lh); g.globalAlpha = 1;
+      }
+      g.restore();
+      // 動いている間のハートのふち
+      if (!full) { heart(s, rot); g.strokeStyle = C.edge; g.lineWidth = 4; g.shadowColor = C.edge; g.shadowBlur = 12; g.stroke(); g.shadowBlur = 0; }
+      raf = requestAnimationFrame(frame);
+    };
+    addEventListener('resize', () => { if (cv.classList.contains('is-on')) size(); });
+    return {
+      play(swap) { cancelAnimationFrame(raf); size(); onSwap = swap; swapped = false; cv.classList.add('is-on'); t0 = performance.now(); raf = requestAnimationFrame(frame); },
+    };
+  })();
   const showView = (id, animate) => {
     // a hash can name a view (#profile) or a part inside one (#news, #links on home)
     const el = id ? document.getElementById(id) : null;
@@ -484,13 +544,7 @@
       document.title = target.id === 'home' ? 'Nana' : `${(h && (h.getAttribute('aria-label') || h.textContent)) || ''}｜NANA`;
     };
     // 配信と同じハートのスティンガー。画面が覆われる 0.9 秒で中身を入れ替える
-    // （VP9の透過が使えない Safari などは、今までの斜めのワイプ）
-    if (animate && stinger && !reduce.matches && !document.documentElement.classList.contains('still')) {
-      clearTimeout(stingerT); stinger.currentTime = 0; stinger.classList.add('is-on');
-      const p = stinger.play();
-      if (p && p.catch) p.catch(() => { stinger.classList.remove('is-on'); swap(); });
-      stingerT = setTimeout(swap, 900);
-    } else if (animate && wipe && !reduce.matches) { wipe.classList.remove('is-on'); void wipe.offsetWidth; wipe.classList.add('is-on'); setTimeout(swap, 280); setTimeout(() => wipe.classList.remove('is-on'), 700); }
+    if (animate && stinger && !reduce.matches && !document.documentElement.classList.contains('still')) stinger.play(swap); else if (animate && wipe && !reduce.matches) { wipe.classList.remove('is-on'); void wipe.offsetWidth; wipe.classList.add('is-on'); setTimeout(swap, 280); setTimeout(() => wipe.classList.remove('is-on'), 700); }
     else swap();
   };
   const route = (animate) => showView((location.hash || '#home').slice(1), animate);
