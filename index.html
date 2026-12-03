@@ -69,7 +69,10 @@
           <h2 id="profile-title" class="head__en" data-split>Profile</h2>
           <p class="head__ja">プロフィール</p>
         </header>
-        <div class="frame">
+        <div class="pcard" data-pcard>
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front frame">
+
           <div class="profile__text">
             <p class="profile__name">Nana</p>
             <p class="profile__kana">なな</p>
@@ -92,6 +95,29 @@
               <button class="round" type="button" data-outfit-next aria-label="次の衣装"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
             </div>
           </div>
+        
+              <button class="pcard__flip" type="button" data-pcard-flip aria-label="カードを裏返して、応援の方法を見る">裏面：応援する <span aria-hidden="true">↻</span></button>
+              <span class="pcard__holo" aria-hidden="true"></span>
+            </div>
+            <div class="pcard__face pcard__back frame" aria-hidden="true">
+              <p class="pcard__back-title">Support</p>
+              <p class="pcard__back-lead">いつも応援ありがとう。よかったら、ここからも。</p>
+      <div class="support__ways">
+        <div class="way way--plans glass">
+          <span class="way__name">継続支援</span>
+          <span class="way__desc">pixivFANBOXで、月700円の支援</span>
+          <span class="way__plans"><a class="btn" data-link="fanbox" href="https://x-x7x-x7x-x.fanbox.cc/" target="_blank" rel="noopener">FANBOXへ</a></span>
+        </div>
+        <div class="way way--plans glass">
+          <span class="way__name">単発支援</span>
+          <span class="way__desc">OFUSEで、メッセージと一緒に一回だけ</span>
+          <span class="way__plans"><a class="btn" data-link="ofuse" href="https://ofuse.me/c896d9f3" target="_blank" rel="noopener">OFUSEへ</a></span>
+        </div>
+      </div>
+              <button class="pcard__flip" type="button" data-pcard-flip aria-label="カードを表に戻す">表に戻る <span aria-hidden="true">↻</span></button>
+              <span class="pcard__holo" aria-hidden="true"></span>
+            </div>
+          </div>
         </div>
       </section>
       <section class="home__sec" id="news" aria-labelledby="news-title">
@@ -105,19 +131,6 @@
         <header class="head" data-sec="03">
           <h2 id="links-title" class="head__en" data-split>Links</h2>
         </header>
-      <div class="support__ways">
-        <div class="way way--plans glass">
-          <span class="way__name">継続支援</span>
-          <span class="way__desc">pixivFANBOXで、月700円の支援</span>
-          <span class="way__plans"><a class="btn" data-link="fanbox" href="https://x-x7x-x7x-x.fanbox.cc/" target="_blank" rel="noopener">FANBOXへ</a></span>
-        </div>
-        <div class="way way--plans glass">
-          <span class="way__name">単発支援</span>
-          <span class="way__desc">OFUSEで、メッセージと一緒に一回だけ</span>
-          <span class="way__plans"><a class="btn" data-link="ofuse" href="https://ofuse.me/c896d9f3" target="_blank" rel="noopener">OFUSEへ</a></span>
-        </div>
-      </div>
-      <p class="support__free">いつも応援ありがとう</p>
       <div class="links">
     <div class="foot__cols links__cols">
       <div><h3>SNS</h3><ul><li><a data-link="youtube" href="https://www.youtube.com/@7x_x7x_x7">YouTube</a></li><li><a data-link="twitch" href="https://www.twitch.tv/nana_7x_x_">Twitch</a></li><li><a data-link="tiktok" href="https://www.tiktok.com/@7x_x7x_x7x_x7">TikTok</a></li><li><a data-link="x" href="https://x.com/7x_x7x_x7">X</a></li></ul></div>

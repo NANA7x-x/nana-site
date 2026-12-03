@@ -381,7 +381,8 @@
       peek.classList.remove('is-on', 'is-talking'); peek.setAttribute('aria-hidden', 'true'); document.body.classList.remove('is-peeking'); nudge(false);
       wake();
     }
-    function wake() { clearTimeout(idle); idle = setTimeout(open, 600000); }
+    // 放置で出てくるのは止めた（呼び出す方法は別で考え中）。open() はそのまま残してある
+    function wake() { clearTimeout(idle); }
     const activity = (e) => { if (on) { if (e.type === 'scroll' || e.type === 'wheel') hide(); return; } wake(); };
     ['pointermove', 'scroll', 'keydown', 'touchstart', 'wheel'].forEach((ev) => addEventListener(ev, activity, { passive: true }));
     $('[data-peek-close]', peek).addEventListener('click', hide);
@@ -598,4 +599,36 @@
       if (top && box) { $('[data-news-date]', box).textContent = dot(top.date); $('[data-news-date]', box).dateTime = top.date; $('[data-news-title]', box).textContent = top.title; box.hidden = false; }
     } catch { list.innerHTML = '<li class="news__item"><p class="news__body">お知らせはまだありません。</p></li>'; }
   })();
+
+  /* ---------- profile card: follows the pointer, holo sheen, flips to the support side ---------- */
+  {
+    const card = $('[data-pcard]');
+    if (card) {
+      const inner = $('.pcard__inner', card);
+      const front = $('.pcard__front', card), back = $('.pcard__back', card);
+      const setFlip = (on) => {
+        card.classList.toggle('is-flipped', on);
+        front.setAttribute('aria-hidden', String(on)); back.setAttribute('aria-hidden', String(!on));
+        front.inert = on; back.inert = !on;
+        setTimeout(() => $(on ? '.pcard__back [data-pcard-flip]' : '.pcard__front [data-pcard-flip]', card)?.focus({ preventScroll: true }), 420);
+      };
+      back.inert = true;
+      $$('[data-pcard-flip]', card).forEach((b) => b.addEventListener('click', () => setFlip(!card.classList.contains('is-flipped'))));
+      const still = () => reduce.matches || document.documentElement.classList.contains('still');
+      let raf = 0;
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' || still()) return;
+        const r = card.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.setProperty('--tilt-x', `${((x - 0.5) * 10).toFixed(2)}deg`);
+          card.style.setProperty('--tilt-y', `${((0.5 - y) * 8).toFixed(2)}deg`);
+          card.style.setProperty('--holo-x', `${(x * 100).toFixed(1)}%`);
+          card.style.setProperty('--holo-y', `${(y * 100).toFixed(1)}%`);
+          card.classList.add('is-hover');
+        });
+      });
+      card.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); card.classList.remove('is-hover'); card.style.setProperty('--tilt-x', '0deg'); card.style.setProperty('--tilt-y', '0deg'); });
+    }
+  }
 })();
