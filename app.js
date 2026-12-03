@@ -54,6 +54,25 @@
   };
 
   const apply = (s) => {
+    // 配信スケジュール（シートから自動）
+    {
+      const list = $('[data-schedule]'), empty = $('[data-schedule-empty]');
+      const items = Array.isArray(s.schedule) ? s.schedule : [];
+      if (list) list.replaceChildren(...items.map((e) => {
+        const li = document.createElement('li'); li.className = 'sched__item';
+        const d = new Date(`${e.date}T00:00:00+09:00`);
+        const when = document.createElement('p'); when.className = 'sched__when';
+        const t = document.createElement('time'); t.dateTime = e.date + (e.time ? `T${e.time}` : '');
+        t.textContent = d.toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', weekday: 'short' }) + (e.time ? `　${e.time}〜` : '');
+        when.append(t);
+        if (e.platform) { const p = document.createElement('span'); p.className = 'sched__where'; p.textContent = e.platform; when.append(p); }
+        const ttl = document.createElement('p'); ttl.className = 'sched__title';
+        const href = e.url || cfg.links?.[(e.platform || '').toLowerCase()];
+        if (href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = e.title; ttl.append(a); } else ttl.textContent = e.title;
+        li.append(when, ttl); return li;
+      }));
+      if (empty) empty.hidden = items.length > 0;
+    }
     setChannel('youtube', s.youtube);
     setChannel('twitch', s.twitch);
     const liveOn = [s.youtube?.live && 'YouTube', s.twitch?.live && 'Twitch'].filter(Boolean);
@@ -648,6 +667,30 @@
       panel.addEventListener('click', (e) => { if (e.target === panel) set(false); });
     }
   }
+
+  /* ---------- fan works: data/fanworks.json。0件の間は欄ごと隠す ---------- */
+  (async () => {
+    const sec = $('[data-fan-sec]'), list = $('[data-fan]'); if (!sec || !list) return;
+    try {
+      const d = await (await fetch(`./data/fanworks.json?t=${Date.now()}`, { cache: 'no-store' })).json();
+      const items = (d.items || []).filter((it) => it && it.url);
+      if (!items.length) return;
+      const yt = (u) => (String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/) || [])[1];
+      list.replaceChildren(...items.map((it) => {
+        const li = document.createElement('li'); li.className = 'fan__item';
+        const a = document.createElement('a'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'fan__link';
+        const img = it.image || (yt(it.url) ? `https://i.ytimg.com/vi/${yt(it.url)}/hqdefault.jpg` : '');
+        if (img) { const f = document.createElement('img'); f.src = img; f.alt = it.title || ''; f.loading = 'lazy'; f.decoding = 'async'; f.width = 480; f.height = 270; f.className = 'fan__img'; a.append(f); }
+        const t = document.createElement('span'); t.className = 'fan__type'; t.textContent = it.type || '';
+        const n = document.createElement('span'); n.className = 'fan__title'; n.textContent = it.title || '';
+        const by = document.createElement('span'); by.className = 'fan__by'; by.textContent = it.author ? `by ${it.author}` : '';
+        a.append(t, n, by); li.append(a); return li;
+      }));
+      const tags = (cfg.fanTags || []).filter(Boolean); const lead = $('[data-fan-lead]');
+      if (lead && tags.length) lead.textContent = `作ってくれてありがとう！ ${tags.join('・')} を付けてくれたら見に行きます。`;
+      sec.hidden = false;
+    } catch (e) {}
+  })();
 
   /* ---------- news: data/news.json, newest first; the latest one also shows on home ---------- */
   (async () => {

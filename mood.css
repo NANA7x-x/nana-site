@@ -459,3 +459,37 @@ html { scroll-behavior: smooth; }
 .intro--quick .home__chara { animation-delay: 600ms; animation-duration: 600ms; }
 .share-row { grid-column: 1 / -1; justify-self: center; }
 @media (max-width: 640px) { .statusbar { flex-wrap: wrap; justify-content: center; row-gap: var(--space-xs); } .statusbar .share-x { margin-left: 0; } .statusbar__copy { flex-basis: 100%; text-align: center; margin: 0; } }
+
+/* ---------- 配信スケジュール ---------- */
+.sched { max-width: 52rem; margin: 0 auto; padding: 0; list-style: none; border-top: 1px solid var(--color-line-soft); }
+.sched__item { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: var(--space-lg); align-items: baseline; padding: var(--space-md) var(--space-xs); border-bottom: 1px solid var(--color-line-soft); }
+.sched__when { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs); font: 500 var(--text-md)/1.6 var(--font-mincho); color: var(--color-ink); }
+.sched__where { font-size: var(--text-sm); color: var(--color-accent); white-space: nowrap; }
+.sched__title { margin: 0; font: 500 var(--text-md)/1.7 var(--font-mincho); color: var(--color-ink-2); overflow-wrap: anywhere; }
+.sched__title a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 0.25em; }
+.sched__title a:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.sched__title a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sched__empty { max-width: 52rem; margin: 0 auto; text-align: center; color: var(--color-muted); font-family: var(--font-mincho); }
+.sched__empty[hidden] { display: none; }
+.sched:empty { display: none; }
+@media (max-width: 640px) { .sched__item { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs, 4px); } }
+
+/* ---------- 切り抜き・ファンアート ---------- */
+.fan__lead { text-align: center; color: var(--color-ink-2); font-family: var(--font-mincho); margin: 0 0 var(--space-lg); }
+.fan { max-width: 64rem; margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-md); }
+.fan__link { display: grid; gap: var(--space-2xs, 4px); padding: var(--space-sm); border: 1px solid var(--color-line); color: var(--color-ink); text-decoration: none; transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), filter 200ms var(--ease-out); }
+.fan__img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-bottom: var(--space-xs); }
+.fan__type { font-size: var(--text-sm); color: var(--color-accent); font-family: var(--font-mincho); }
+.fan__title { font: 500 var(--text-md)/1.5 var(--font-mincho); overflow-wrap: anywhere; }
+.fan__by { font-size: var(--text-sm); color: var(--color-muted); }
+@media (hover: hover) and (pointer: fine) { .fan__link:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px color-mix(in oklab, var(--color-accent) 55%, transparent); } }
+.fan__link:active { transform: translateY(1px); filter: brightness(1.12); }
+.fan__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+@media (prefers-reduced-motion: reduce) { .fan__link { transition: none; } .fan__link:hover, .fan__link:active { transform: none; } }
+
+/* ---------- PGスポンサー募集 ---------- */
+.sponsor { display: block !important; max-width: 52rem; margin: var(--space-2xl) auto 0; }
+.sponsor__title { margin: 0 0 var(--space-sm); font: 700 var(--text-xl)/1.4 var(--font-mincho); }
+.sponsor__lead, .sponsor__note { color: var(--color-ink-2); line-height: 1.9; margin: 0 0 var(--space-md); }
+.sponsor__list { margin: 0 0 var(--space-md); padding-left: 1.4em; line-height: 2; }
+.sponsor__list li::marker { color: var(--color-accent); }

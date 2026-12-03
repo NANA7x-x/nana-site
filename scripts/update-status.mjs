@@ -119,6 +119,19 @@ try {
   if (!pick) console.log('PG: 予定のイベントなし');
 } catch (e) { console.warn('PG:', e.message); }
 
+// ---------- 配信スケジュール：「Nana 配信スケジュール」シートから、今日以降の予定 ----------
+const SCHEDULE_SHEET = '1JTn9-DPJzjKEv9YFX3XhQSh1VQ92q87O-6MtWO0ceyE';
+try {
+  const csv = await get(`https://docs.google.com/spreadsheets/d/${SCHEDULE_SHEET}/gviz/tq?tqx=out:csv&headers=1`);
+  if (/<html/i.test(csv)) throw new Error('シートが「リンクを知っている全員が閲覧可」になっていない');
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  next.schedule = parseCSV(csv).map((r) => ({
+    date: ymd(r['日付']), time: ((r['時間'] || '').normalize('NFKC').match(/\d{1,2}:\d{2}/) || [''])[0], platform: (r['媒体'] || '').trim(),
+    title: (r['内容'] || '').trim(), url: (r['リンクURL'] || '').trim(),
+  })).filter((e) => e.date && e.date >= today && e.title && !/^（例）/.test(e.title))
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 8);
+} catch (e) { console.warn('Schedule:', e.message); }
+
 // いちばん新しい動画（YouTube と Twitch のうち新しい方）
 {
   const yt = next.youtube?.latestVideo, tv = next.twitch?.latestVideo;
@@ -127,6 +140,20 @@ try {
     tv?.url && { platform: 'Twitch', ...tv },
   ].filter(Boolean).sort((a, b) => String(b.published || '').localeCompare(String(a.published || '')));
   next.latest = c[0] || null;
+}
+
+// 新しい動画が出たら、お知らせに自動で1件足す（同じ動画は二度足さない）
+if (next.latest?.url && next.latest.url !== prev.latest?.url && prev.latest !== undefined) {
+  try {
+    const NEWS = new URL('../data/news.json', import.meta.url);
+    const news = JSON.parse(await readFile(NEWS, 'utf8'));
+    if (!news.items.some((it) => it.link === next.latest.url)) {
+      const d = new Date(new Date(next.latest.published || Date.now()).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+      news.items.unshift({ date: d, title: `${next.latest.platform}に新しい動画「${next.latest.title}」`, link: next.latest.url, auto: true });
+      await writeFile(NEWS, JSON.stringify(news, null, 2) + '\n');
+      console.log('news: added', next.latest.url);
+    }
+  } catch (e) { console.warn('News:', e.message); }
 }
 
 // 変わった時だけ書く（updatedAt だけの変化ではコミットしない）

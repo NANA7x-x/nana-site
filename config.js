@@ -21,6 +21,9 @@ window.NANA_CONFIG = {
   // お知らせ（data/news.json）を何件まで出すか。0 なら全部
   newsLimit: 5,
 
+  // 切り抜き・ファンアートのハッシュタグ（決まったら入れる。例 ["#なな絵", "#なな切り抜き"]）。空なら出さない
+  fanTags: [],
+
   // アクセス解析 GoatCounter のコード（https://○○.goatcounter.com の ○○ の部分）。空なら解析しない
   goatcounter: "",
 

@@ -10,12 +10,14 @@
 <meta property="og:site_name" content="Nana">
 <meta property="og:title" content="Nana">
 <meta property="og:description" content="ゲーム実況と配信のNANA。ゲームイベントコミュニティ、PLAY GAMEも運営中。">
-<meta property="og:image" content="https://nana7x-x.github.io/nana-site/assets/nana-icon.jpg">
+<meta property="og:image" content="https://nana7x-x.github.io/nana-site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@7x_x7x_x7">
 <meta name="twitter:title" content="Nana">
 <meta name="twitter:description" content="ゲーム実況と配信のNANA。ゲームイベントコミュニティ、PLAY GAMEも運営中。">
-<meta name="twitter:image" content="https://nana7x-x.github.io/nana-site/assets/nana-icon.jpg">
+<meta name="twitter:image" content="https://nana7x-x.github.io/nana-site/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Pinyon+Script&display=swap">
@@ -73,6 +75,14 @@
           <a class="btn btn--glass" data-link="tiktok" href="https://www.tiktok.com/@7x_x7x_x7x_x7">TikTok</a>
         </div>
       </div>
+      <section class="home__sec" id="schedule" aria-labelledby="schedule-title">
+        <header class="head" data-sec="01">
+          <h2 id="schedule-title" class="head__en" data-split>Schedule</h2>
+          <p class="head__ja">配信の予定</p>
+        </header>
+        <ol class="sched" data-schedule></ol>
+        <p class="sched__empty" data-schedule-empty>次の配信の予定は、Xでお知らせします。</p>
+      </section>
       <section class="home__sec" id="profile" aria-labelledby="profile-title">
         <header class="head" data-sec="01">
           <h2 id="profile-title" class="head__en" data-split>Profile</h2>
@@ -135,6 +145,14 @@
           <p class="head__ja">お知らせ</p>
         </header>
         <ol class="news" data-news></ol>
+      </section>
+      <section class="home__sec" id="fanworks" aria-labelledby="fanworks-title" hidden data-fan-sec>
+        <header class="head" data-sec="02">
+          <h2 id="fanworks-title" class="head__en" data-split>Fan works</h2>
+          <p class="head__ja">切り抜き・ファンアート</p>
+        </header>
+        <p class="fan__lead" data-fan-lead>作ってくれてありがとう！</p>
+        <ul class="fan" data-fan></ul>
       </section>
       <section class="home__sec" id="links" aria-labelledby="links-title">
         <header class="head" data-sec="03">
@@ -247,6 +265,17 @@
           </div>
         </article>
       </div>
+      <section class="sponsor frame" id="sponsor" aria-labelledby="sponsor-title">
+        <h3 class="sponsor__title" id="sponsor-title">スポンサー募集</h3>
+        <p class="sponsor__lead">PLAY&nbsp;GAMEのイベントを、いっしょに盛り上げてくれるスポンサーさんを募集しています。いただいた協賛は、賞品や大会の運営に使います。</p>
+        <ul class="sponsor__list">
+          <li>大会・イベントの賞品の提供</li>
+          <li>イベント配信の画面と、このサイトへのお名前・ロゴの掲載</li>
+          <li>告知ポストでのご紹介</li>
+        </ul>
+        <p class="sponsor__note">内容や規模はご相談で決められます。まずは気軽にXのDMへどうぞ。</p>
+        <a class="btn" data-link="contact" href="https://x.com/7x_x7x_x7" target="_blank" rel="noopener">XのDMで相談する</a>
+      </section>
       <p class="share-row"><a class="share-x" data-share-x href="https://x.com/intent/post?url=https%3A%2F%2Fnana7x-x.github.io%2Fnana-site%2F" target="_blank" rel="noopener">Xでシェア</a></p>
     </section>
 
