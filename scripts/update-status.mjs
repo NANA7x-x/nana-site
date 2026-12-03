@@ -13,7 +13,11 @@ const next = structuredClone(prev);
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; nana-site-status/1.0)', 'accept-language': 'en-US,en;q=0.9', cookie: 'CONSENT=YES+1' };
 
 const get = async (url, headers = UA) => {
-  const r = await fetch(url, { headers, redirect: 'follow' });
+  let r;
+  for (let i = 0; i < 3; i++) {
+    try { r = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(20000) }); break; }
+    catch (e) { if (i === 2) throw e; await new Promise((ok) => setTimeout(ok, 2000)); }
+  }
   if (!r.ok) throw new Error(`${url} -> ${r.status}`);
   return r.text();
 };
@@ -53,7 +57,7 @@ try {
     const entry = rss.split('<entry>')[1];
     if (entry) next.youtube.latestVideo = { id: entry.match(/<yt:videoId>([\w-]{11})</)?.[1] || null, title: unesc(entry.match(/<title>([^<]*)<\/title>/)?.[1]) || null };
   }
-} catch (e) { console.warn('YouTube:', e.message); }
+} catch (e) { console.warn('YouTube:', e.message, e.cause?.code || '', e.cause?.message || ''); }
 
 // ---------- Twitch（キーがある時だけ） ----------
 const { TWITCH_CLIENT_ID: cid, TWITCH_CLIENT_SECRET: secret } = process.env;
