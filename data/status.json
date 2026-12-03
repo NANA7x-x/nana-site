@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:25:43.681Z",
+  "updatedAt": "2026-12-03T01:28:02.546Z",
   "youtube": {
     "live": false,
     "liveTitle": null,
@@ -25,5 +25,16 @@
   },
   "x": {
     "followers": null
+  },
+  "pg": {
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "date": "2027/1/10（日）20:00〜",
+    "type": "メイン",
+    "game": "Gartic Phone／Party Animals／Stick Fight／Ultimate Chicken Horse",
+    "name": "PGD 新春パーティゲーム祭り 〜新年会＆遊び初め〜",
+    "format": "🎈 CASUAL｜賞品なし・気軽に参加OK\n2027年最初のイベント！ゲームごとにVCを分けて、新年のあいさつをしながら好きな部屋で遊びまくる祭り。順位なし。\n当日はロビーのVCに集まって新年のあいさつをしたら、遊びたいゲームの部屋（VC）に移動して自由に遊ぶ会です。",
+    "status": "募集中",
+    "url": ""
   }
 }
