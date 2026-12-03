@@ -185,6 +185,13 @@
         const s = document.createElement('summary'); s.textContent = x.q;
         const a = document.createElement('p'); a.className = 'qa__a'; a.textContent = x.a;
         d.append(s, a);
+        if (x.template) {
+          const box = document.createElement('div'); box.className = 'qa__tpl';
+          const pre = document.createElement('pre'); pre.textContent = x.template;
+          const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn btn--glass qa__copy'; cp.textContent = 'テンプレートをコピー';
+          cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(x.template); cp.textContent = 'コピーしたよ'; } catch { cp.textContent = '長押しでコピーしてね'; } setTimeout(() => { cp.textContent = 'テンプレートをコピー'; }, 2000); });
+          box.append(pre, cp); d.append(box);
+        }
         if (x.links?.length) {
           const row = document.createElement('p'); row.className = 'qa__links';
           x.links.forEach((l) => { const b = document.createElement('a'); b.className = 'btn btn--glass'; b.textContent = l.label; b.href = l.url; if (/^https?:/.test(l.url)) { b.target = '_blank'; b.rel = 'noopener'; } row.append(b); });
@@ -370,11 +377,11 @@
       addChoices(node.choices || []);
       if (!node.input && (!node.choices || !node.choices.length)) setTimeout(hide, 1800);
     };
-    const open = () => {
+    const open = (start) => {
       if (document.hidden || on || !talk) return; on = true; talking = true;
       nudge(true); peek.classList.add('is-on'); peek.setAttribute('aria-hidden', 'false'); document.body.classList.add('is-peeking');
       const h = new Date().getHours(); const first = window.__nanaLive && talk.nodes.live ? 'live' : (talk.morning && h >= 5 && h < 10 ? talk.morning : talk.openers[(Math.random() * talk.openers.length) | 0]);
-      setTimeout(() => { peek.classList.add('is-talking'); show(first); }, 650);
+      setTimeout(() => { peek.classList.add('is-talking'); show(typeof start === 'string' && talk.nodes[start] ? start : first); }, 650);
     };
     function hide() {
       if (!on) return; on = false; talking = false; clearInterval(typing);
@@ -383,12 +390,33 @@
     }
     // 放置で出てくるのは止めた（呼び出す方法は別で考え中）。open() はそのまま残してある
     function wake() { clearTimeout(idle); }
-    const activity = (e) => { if (on) { if (e.type === 'scroll' || e.type === 'wheel') hide(); return; } wake(); };
+    const activity = () => { if (!on) wake(); };
     ['pointermove', 'scroll', 'keydown', 'touchstart', 'wheel'].forEach((ev) => addEventListener(ev, activity, { passive: true }));
     $('[data-peek-close]', peek).addEventListener('click', hide);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) hide(); });
     art.addEventListener('click', () => { art.classList.remove('is-wobble'); void art.offsetWidth; art.classList.add('is-wobble'); if (talk) show(talk.openers[(Math.random() * talk.openers.length) | 0]); });
     wake();
+
+    // 呼び出し方は3つ：ホームの立ち絵を押す／右下のボタン／ページの一番下まで見たとき（1回だけ）
+    const chara = $('.home__chara');
+    if (chara) {
+      chara.setAttribute('role', 'button'); chara.tabIndex = 0; chara.setAttribute('aria-label', 'Nanaと話す');
+      chara.addEventListener('click', (e) => { if (e.target.closest('a, button')) return; open('tap'); });
+      chara.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('tap'); } });
+    }
+    const call = $('[data-peek-call]');
+    if (call) call.addEventListener('click', () => (on ? hide() : open()));
+    const foot = $('.statusbar');
+    if (foot && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((ents) => {
+        if (!ents.some((x) => x.isIntersecting)) return;
+        let seen = false; try { seen = sessionStorage.getItem('nana-bottom') === '1'; } catch {}
+        if (seen || on || document.documentElement.classList.contains('menu-open')) return;
+        try { sessionStorage.setItem('nana-bottom', '1'); } catch {}
+        io.disconnect(); setTimeout(() => open('bottom'), 500);
+      }, { threshold: 0.9 });
+      setTimeout(() => io.observe(foot), 1500);
+    }
   }
 
   /* ---------- light and dark ---------- */
