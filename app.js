@@ -674,7 +674,8 @@
     try {
       const d = await (await fetch(`./data/fanworks.json?t=${Date.now()}`, { cache: 'no-store' })).json();
       const items = (d.items || []).filter((it) => it && it.url);
-      const tags = (cfg.fanTags || []).filter(Boolean); const lead = $('[data-fan-lead]');
+      const ft = cfg.fanTags || {}; const lead = $('[data-fan-lead]');
+      const tags = [['ファンアート', ft.art], ['切り抜き', ft.clip]].filter(([, t]) => t);
       if (!items.length && !tags.length) return;
       const yt = (u) => (String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/) || [])[1];
       list.replaceChildren(...items.map((it) => {
@@ -688,8 +689,9 @@
         a.append(t, n, by); li.append(a); return li;
       }));
       if (lead && tags.length) {
-        const tagLinks = tags.flatMap((t, i) => { const a = document.createElement('a'); a.href = `https://x.com/hashtag/${encodeURIComponent(t.replace(/^#/, ''))}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; return i ? ['・', a] : [a]; });
-        lead.replaceChildren(items.length ? '作ってくれてありがとう！ ファンアートは ' : 'ファンアートは ', ...tagLinks, items.length ? ' を付けてくれたら見に行きます。' : ' を付けてポストしてくれたら、見に行きます！');
+        const tagLink = (t) => { const a = document.createElement('a'); a.href = `https://x.com/hashtag/${encodeURIComponent(t.replace(/^#/, ''))}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; return a; };
+        const parts = tags.flatMap(([label, t], i) => [i ? `、${label}は ` : `${label}は `, tagLink(t)]);
+        lead.replaceChildren(items.length ? '作ってくれてありがとう！ ' : '', ...parts, ' を付けてポストしてくれたら、見に行きます！');
       }
       sec.hidden = false;
     } catch (e) {}
