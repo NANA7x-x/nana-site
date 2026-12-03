@@ -542,8 +542,9 @@
       const h = $('h1, h2', target); if (animate && h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       document.title = target.id === 'home' ? 'Nana' : `${(h && (h.getAttribute('aria-label') || h.textContent)) || ''}｜NANA`;
     };
-    // 配信と同じハートのスティンガー。画面が覆われる 0.9 秒で中身を入れ替える
-    if (animate && stinger && !reduce.matches && !document.documentElement.classList.contains('still')) stinger.play(swap); else if (animate && wipe && !reduce.matches) { wipe.classList.remove('is-on'); void wipe.offsetWidth; wipe.classList.add('is-on'); setTimeout(swap, 280); setTimeout(() => wipe.classList.remove('is-on'), 700); }
+    // ネオンフィルムの膜：先のページへは左→右、前のページへは右→左。覆い切った瞬間に中身を入れ替える
+    const from = views.findIndex((v) => v.id === document.documentElement.dataset.view), to = views.indexOf(target);
+    if (animate && window.playViewTransition && !reduce.matches && !document.documentElement.classList.contains('still')) window.playViewTransition(to >= from ? 1 : -1, swap, target); else if (animate && wipe && !reduce.matches) { wipe.classList.remove('is-on'); void wipe.offsetWidth; wipe.classList.add('is-on'); setTimeout(swap, 280); setTimeout(() => wipe.classList.remove('is-on'), 700); }
     else swap();
   };
   const route = (animate) => showView((location.hash || '#home').slice(1), animate);
