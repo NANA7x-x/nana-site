@@ -60,7 +60,14 @@
     window.__nanaLive = liveOn.length ? (s.youtube?.live ? (s.youtube.liveUrl || cfg.links.youtube) : (cfg.links.twitch)) : null;
     // 「いま」：配信中 > PGイベント中（status.json の event:true か、config の開催期間）> 配信おやすみ中
     const jst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-    const ev = s.event === true || (s.event !== false && cfg.pgNext?.start && jst >= cfg.pgNext.start && jst <= (cfg.pgNext.end || cfg.pgNext.start));
+    // PLAY GAME：シートから読んだ次のイベント（status.json の pg）があればそれを出す。なければ config.js の pgNext
+    const pg = s.pg && s.pg.name ? s.pg : null;
+    if (pg) {
+      const fmt = [pg.game, pg.format].filter(Boolean).join('、');
+      $$('[data-pg]').forEach((el) => { const v = { name: pg.name, date: pg.date, format: fmt || '詳しくはサーバーで' }[el.dataset.pg]; if (v) el.textContent = v; });
+    }
+    const span = pg ? { start: pg.start, end: pg.end } : cfg.pgNext;
+    const ev = s.event === true || (s.event !== false && span?.start && jst >= span.start && jst <= (span.end || span.start));
     const nowText = liveOn.length ? `${liveOn.join('、')}で配信中` : ev ? 'PGでイベント中' : (s.now || '配信おやすみ中');
     const mini = $('[data-live-mini]'); if (mini) mini.textContent = liveOn.length && ev ? `${liveOn.join('、')}で配信中、イベント中` : nowText;
     const sl = $('[data-status-line]'); if (sl) { sl.textContent = liveOn.length || ev ? (liveOn.length && ev ? `${liveOn.join('、')}で配信中、イベント中` : nowText) : ''; sl.parentElement.style.visibility = liveOn.length || ev ? "" : "hidden"; } document.documentElement.classList.toggle('is-live', !!liveOn.length);

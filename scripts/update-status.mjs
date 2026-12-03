@@ -85,6 +85,35 @@ try {
   if (f) next.tiktok.followers = Number(f); else console.warn('TikTok: followerCount not found');
 } catch (e) { console.warn('TikTok:', e.message); }
 
+
+// ---------- PLAY GAME：公式HPと同じGoogleシートから「次のイベント」を読む ----------
+const PG_SHEET = '1LB24cc6LTDr2vjWspo_GD8tI6QsYJ1Y7x2V4LCLdo_0';
+const parseCSV = (t) => {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"' && t[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; } else if (c !== '\r') cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows; return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] || '').trim()])));
+};
+const ymd = (v) => { const m = String(v || '').normalize('NFKC').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''; };
+const lastDay = (d, text) => { const y = (/(\d{4})\D\d{1,2}\D\d{1,2}/.exec(text || '') || [])[1]; let last = d; if (y && d) for (const m of String(text).matchAll(/(?:\d{4}\/)?(\d{1,2})\/(\d{1,2})/g)) { const s = `${y}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`; if (s > last) last = s; } return last; };
+try {
+  const csv = await get(`https://docs.google.com/spreadsheets/d/${PG_SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent('イベント')}`);
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const evs = parseCSV(csv).map((r) => {
+    const d = ymd(r['日付']);
+    return { start: d, end: lastDay(d, r['日時']), date: r['日時'] || (d ? d.replace(/-/g, '/') : ''), type: r['種類'] || 'メイン', game: r['ゲーム'] || '', name: r['イベント名'] || '', format: r['詳細'] || r['形式'] || '', status: r['募集状況'] || '', url: r['リンクURL'] || '' };
+  }).filter((e) => e.start && e.end >= today).sort((a, b) => a.start.localeCompare(b.start));
+  // 名前が決まっている次のイベントを優先。なければ一番近いもの
+  const pick = evs.find((e) => e.name && !/未定/.test(e.name)) || evs[0] || null;
+  next.pg = pick;
+  if (!pick) console.log('PG: 予定のイベントなし');
+} catch (e) { console.warn('PG:', e.message); }
+
 // 変わった時だけ書く（updatedAt だけの変化ではコミットしない）
 const strip = (o) => JSON.stringify({ ...o, updatedAt: null });
 if (strip(prev) !== strip(next)) {
