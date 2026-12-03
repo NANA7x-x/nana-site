@@ -18,6 +18,12 @@ window.NANA_CONFIG = {
   // 何秒ごとに読み直すか
   pollSeconds: 60,
 
+  // お知らせ（data/news.json）を何件まで出すか。0 なら全部
+  newsLimit: 5,
+
+  // アクセス解析 GoatCounter のコード（https://○○.goatcounter.com の ○○ の部分）。空なら解析しない
+  goatcounter: "",
+
   // PGの次のイベント（PG公式HPのデータを読めるようになったら置き換え可）
   pgNext: {
     name: "PGP VALORANT LEAGUE 01",

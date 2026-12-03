@@ -413,3 +413,49 @@ body.is-peeking .peek-call { opacity: 0; pointer-events: none; }
   .peek-call { width: 44px; height: 44px; right: 12px; bottom: calc(12px + 44px + env(safe-area-inset-bottom)); }
   .thanks { margin-top: var(--space-2xl); }
 }
+
+/* ---------- 3. ページ内リンクはなめらかに。見出しは上のバーに隠れない位置で止める ---------- */
+html { scroll-behavior: smooth; }
+.home__sec, .view [id] { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:root.still { scroll-behavior: auto; }
+
+/* ---------- 4. ページで変わる背景は、膜の下でゆっくり入れ替える ---------- */
+.stage-bg__ghost { transition: opacity 500ms var(--ease-out); }
+.led { transition-duration: 500ms; }
+@media (prefers-reduced-motion: reduce) { .stage-bg__ghost, .led { transition: none; } }
+
+/* ---------- 6. カードの手応えをそろえる：PCは少し浮く、スマホはタップ中に少し沈む ---------- */
+.channel, .way, .news__item, .qa__item, .ask, .ticket, .onair__screen {
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), filter 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .channel:hover, .way:hover, .news__item:hover, .ticket:hover, .onair__screen:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -18px color-mix(in oklab, var(--color-accent) 55%, transparent);
+  }
+}
+.channel:active, .way:active, .news__item:active, .ticket:active, .onair__screen:active {
+  transform: translateY(1px); filter: brightness(1.12); box-shadow: none; transition-duration: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .channel, .way, .news__item, .qa__item, .ask, .ticket, .onair__screen { transition: none; }
+  .channel:hover, .way:hover, .news__item:hover, .ticket:hover, .onair__screen:hover,
+  .channel:active, .way:active, .news__item:active, .ticket:active, .onair__screen:active { transform: none; }
+}
+
+/* ---------- 9. Xでシェア ---------- */
+.share-row { margin: var(--space-xl) 0 0; text-align: center; }
+.share-x { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-line); color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-mincho); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.share-x:hover { background: var(--color-ink); color: var(--color-paper); }
+.share-x:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.statusbar .share-x { min-height: 36px; margin-left: auto; }
+.statusbar .share-x + .motion-toggle { margin-left: 0; }
+
+/* ---------- 11. 2回目以降の来訪はローダーを短く ---------- */
+.intro--quick .loader { animation-duration: 300ms; animation-delay: 450ms; }
+.intro--quick .loader__mark { animation-duration: 350ms; animation-delay: 0ms; }
+.intro--quick .loader__x { animation-delay: 250ms; animation-duration: 200ms; }
+.intro--quick .home__chara { animation-delay: 600ms; animation-duration: 600ms; }
+.share-row { grid-column: 1 / -1; justify-self: center; }
+@media (max-width: 640px) { .statusbar { flex-wrap: wrap; justify-content: center; row-gap: var(--space-xs); } .statusbar .share-x { margin-left: 0; } .statusbar__copy { flex-basis: 100%; text-align: center; margin: 0; } }

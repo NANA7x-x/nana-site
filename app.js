@@ -540,7 +540,9 @@
       placeCursor(); if (part) setTimeout(() => part.scrollIntoView(), 40); else window.scrollTo(0, 0);
       if (window.__nanaBurst) window.__nanaBurst(innerWidth * 0.6, innerHeight * 0.4, 30);
       const h = $('h1, h2', target); if (animate && h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-      document.title = target.id === 'home' ? 'Nana' : `${(h && (h.getAttribute('aria-label') || h.textContent)) || ''}｜NANA`;
+      document.title = target.id === 'home' ? 'Nana' : `${(h && (h.getAttribute('aria-label') || h.textContent)) || ''}｜Nana`;
+      const share = `https://x.com/intent/post?text=${encodeURIComponent(document.title === 'Nana' ? 'Nanaのサイト' : document.title)}&url=${encodeURIComponent('https://nana7x-x.github.io/nana-site/' + (target.id === 'home' ? '' : '#' + target.id))}`;
+      $$('[data-share-x]').forEach((a) => { a.href = share; });
     };
     // ネオンフィルムの膜：先のページへは左→右、前のページへは右→左。覆い切った瞬間に中身を入れ替える
     const from = views.findIndex((v) => v.id === document.documentElement.dataset.view), to = views.indexOf(target);
@@ -652,7 +654,7 @@
     const list = $('[data-news]'); if (!list) return;
     try {
       const r = await fetch(`./data/news.json?t=${Date.now()}`, { cache: 'no-store' }); const d = await r.json();
-      const items = (d.items || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+      const lim = cfg.newsLimit || 0; const items = (d.items || []).filter((it) => it && it.title && it.date).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, lim > 0 ? lim : undefined);
       const dot = (s) => (s || '').replaceAll('-', '.');
       list.replaceChildren(...items.map((it) => {
         const li = document.createElement('li'); li.className = 'news__item';

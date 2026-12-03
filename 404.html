@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません｜Nana</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/nana-site/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Pinyon+Script&display=swap">
+<style>
+  :root {
+    --color-paper: oklch(19% 0.012 320); --color-ink: oklch(96% 0.01 330); --color-ink-2: oklch(80% 0.02 330);
+    --color-muted: oklch(66% 0.02 330); --color-line: oklch(60% 0.03 330 / 0.6); --color-accent: oklch(72% 0.16 352);
+    --color-violet: oklch(62% 0.18 300); --color-focus: oklch(80% 0.14 352);
+    --font-mincho: "Shippori Mincho", "Yu Mincho", serif; --font-script: "Pinyon Script", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; overflow-x: clip; }
+  body { min-height: 100svh; display: grid; place-items: center; padding: 32px 20px; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-mincho); text-align: center; }
+  .box { position: relative; width: min(100%, 520px); padding: 56px 28px 48px; border: 1px solid var(--color-line); outline: 1px solid var(--color-line); outline-offset: -8px; }
+  .heart { display: block; width: 92px; height: 84px; margin: 0 auto 8px; }
+  .heart path { fill: color-mix(in oklab, var(--color-accent) 70%, var(--color-violet)); }
+  @media (prefers-reduced-motion: no-preference) { .heart { animation: jelly 2.4s ease-in-out infinite; transform-origin: 50% 80%; } }
+  @keyframes jelly { 0%, 100% { transform: scale(1, 1); } 12% { transform: scale(1.12, 0.88); } 24% { transform: scale(0.92, 1.08); } 36% { transform: scale(1.04, 0.97); } 48% { transform: scale(1, 1); } }
+  .ghost { margin: 0; font: 400 clamp(3rem, 14vw, 5rem)/1 var(--font-script); color: var(--color-violet); opacity: 0.55; }
+  h1 { margin: -0.4em 0 0; font: italic 500 clamp(1.8rem, 7.5vw, 3rem)/1.2 var(--font-mincho); overflow-wrap: break-word; word-break: keep-all; }
+  p.lead { margin: 20px 0 32px; color: var(--color-ink-2); line-height: 1.9; }
+  a.home { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--color-accent); color: var(--color-accent); font: 500 1rem/1 var(--font-mincho); text-decoration: none; transition: background-color 200ms ease-out, color 200ms ease-out; }
+  a.home:hover { background: var(--color-accent); color: var(--color-paper); }
+  a.home:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+</style>
+</head>
+<body>
+  <main class="box">
+    <svg class="heart" viewBox="0 0 92 84" aria-hidden="true"><path d="M46 82C20 62 2 46 2 26 2 12 13 2 26 2c9 0 16 5 20 12C50 7 57 2 66 2c13 0 24 10 24 24 0 20-18 36-44 56z"/></svg>
+    <p class="ghost" aria-hidden="true">404</p>
+    <h1>迷子になっちゃった</h1>
+    <p class="lead">このページは見つかりませんでした。<br>トップからもう一度さがしてみてね。</p>
+    <a class="home" href="/nana-site/">トップへ戻る</a>
+  </main>
+</body>
+</html>

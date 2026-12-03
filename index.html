@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nana</title>
 <meta name="description" content="ゲーム実況と配信のNANA。ゲームイベントコミュニティ、PLAY GAMEも運営中。">
-<meta property="og:title" content="NANA">
-<meta property="og:description" content="ゲーム実況と配信のNANA。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nana7x-x.github.io/nana-site/">
+<meta property="og:site_name" content="Nana">
+<meta property="og:title" content="Nana">
+<meta property="og:description" content="ゲーム実況と配信のNANA。ゲームイベントコミュニティ、PLAY GAMEも運営中。">
+<meta property="og:image" content="https://nana7x-x.github.io/nana-site/assets/nana-icon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@7x_x7x_x7">
+<meta name="twitter:title" content="Nana">
+<meta name="twitter:description" content="ゲーム実況と配信のNANA。ゲームイベントコミュニティ、PLAY GAMEも運営中。">
+<meta name="twitter:image" content="https://nana7x-x.github.io/nana-site/assets/nana-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Pinyon+Script&display=swap">
@@ -14,8 +23,7 @@
 <link rel="stylesheet" href="./mood.css">
 <link rel="stylesheet" href="./transition.css">
 <link rel="icon" href="./assets/favicon.png">
-<meta property="og:image" content="./assets/nana-icon.jpg">
-<script>(()=>{const d=document.documentElement;d.classList.add('js');try{const t=localStorage.getItem('nana-theme')||'dark';d.dataset.theme=t}catch(e){d.dataset.theme='dark'}try{if(!sessionStorage.getItem('nana-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');sessionStorage.setItem('nana-seen','1')}}catch(e){}})()</script>
+<script>(()=>{const d=document.documentElement;d.classList.add('js');try{const t=localStorage.getItem('nana-theme')||'dark';d.dataset.theme=t}catch(e){d.dataset.theme='dark'}try{if(!sessionStorage.getItem('nana-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');if(localStorage.getItem('nana-visited'))d.classList.add('intro--quick');localStorage.setItem('nana-visited','1');sessionStorage.setItem('nana-seen','1')}}catch(e){}})()</script>
 </head>
 <body>
 <div class="loader" aria-hidden="true"><span class="loader__mark">Nana</span><span class="loader__x">x_x</span></div>
@@ -30,7 +38,7 @@
   </filter>
 </svg>
 <div class="stage-bg" aria-hidden="true">
-  <img class="stage-bg__ghost" src="./assets/nana-cutout.webp" width="1200" height="1200" alt="">
+  <img class="stage-bg__ghost" src="./assets/nana-cutout.webp" width="1200" height="1200" alt="" decoding="async">
   <p class="stage-bg__word">NANA</p>
 </div>
 <canvas class="dust" data-sparkle="page" aria-hidden="true"></canvas>
@@ -86,7 +94,7 @@
           </div>
           <div class="outfits" aria-roledescription="カルーセル" aria-label="衣装">
             <ul class="outfits__track" data-outfits>
-              <li class="outfits__item"><figure class="outfits__art" data-slot="outfit-1" data-alt="NANA、いつもの姿"><img src="./assets/nana-cutout.webp" width="1200" height="1200" alt="NANA、いつもの姿" loading="lazy"></figure><p class="outfits__name">いつもの</p></li>
+              <li class="outfits__item"><figure class="outfits__art" data-slot="outfit-1" data-alt="NANA、いつもの姿"><img src="./assets/nana-cutout.webp" width="1200" height="1200" alt="NANA、いつもの姿" loading="lazy" decoding="async"></figure><p class="outfits__name">いつもの</p></li>
               <li class="outfits__item"><figure class="outfits__art" data-slot="outfit-2" data-alt="NANAの立ち絵、衣装2"><span class="outfits__stand">衣装 2（準備中）</span></figure><p class="outfits__name">衣装2</p></li>
               <li class="outfits__item"><figure class="outfits__art" data-slot="outfit-3" data-alt="NANAの立ち絵、衣装3"><span class="outfits__stand">衣装 3（準備中）</span></figure><p class="outfits__name">衣装3</p></li>
             </ul>
@@ -239,6 +247,7 @@
           </div>
         </article>
       </div>
+      <p class="share-row"><a class="share-x" data-share-x href="https://x.com/intent/post?url=https%3A%2F%2Fnana7x-x.github.io%2Fnana-site%2F" target="_blank" rel="noopener">Xでシェア</a></p>
     </section>
 
   </main>
@@ -246,14 +255,15 @@
   <p class="thanks">最後まで見てくれてありがとう！<span lang="en">Thank you for watching till the end!</span></p>
   <footer class="statusbar">
     <p class="statusbar__live" style="visibility:hidden"><span class="statusbar__dot" aria-hidden="true"></span><span data-status-line></span></p>
+    <a class="share-x" data-share-x href="https://x.com/intent/post?url=https%3A%2F%2Fnana7x-x.github.io%2Fnana-site%2F" target="_blank" rel="noopener">Xでシェア</a>
     <button class="motion-toggle" type="button" data-motion aria-pressed="false">動きを止める</button>
     <p class="statusbar__copy">© 2026 NANA</p>
   </footer>
 </div>
 
 <div class="wipe" aria-hidden="true"><i></i><i></i></div>
-<button class="peek-call" type="button" data-peek-call aria-label="Nanaと話す"><img src="./assets/nana-icon.jpg" width="56" height="56" alt=""></button>
-<div class="peek" data-peek aria-hidden="true"><img class="peek__art" src="./assets/nana-cutout.webp" width="1200" height="1200" alt=""></div>
+<button class="peek-call" type="button" data-peek-call aria-label="Nanaと話す"><img src="./assets/nana-icon.jpg" width="56" height="56" alt="" loading="lazy" decoding="async"></button>
+<div class="peek" data-peek aria-hidden="true"><img class="peek__art" src="./assets/nana-cutout.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>
 <div class="nbub" data-nbub role="dialog" aria-label="Nanaに聞く" hidden>
   <button class="nbub__close" type="button" data-nbub-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <p class="nbub__you" data-nbub-you hidden></p>
@@ -267,6 +277,7 @@
 <script src="./config.js"></script>
 <script src="./transition.js"></script>
 <script src="./app.js"></script>
+<script>(()=>{const c=(window.NANA_CONFIG||{}).goatcounter;if(!c)return;window.goatcounter={path:(p)=>location.pathname+(location.hash&&location.hash!=='#home'?location.hash:'')};const s=document.createElement('script');s.async=true;s.dataset.goatcounter=`https://${c}.goatcounter.com/count`;s.src='https://gc.zgo.at/count.js';document.head.append(s);addEventListener('hashchange',()=>window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash}))})()</script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
