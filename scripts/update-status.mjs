@@ -77,6 +77,14 @@ if (cid && secret) {
   console.log('Twitch: TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET が未設定なのでスキップ');
 }
 
+
+// ---------- TikTok（公開プロフィールを読む。読めない時は前回の値のまま） ----------
+try {
+  const html = await get('https://www.tiktok.com/@7x_x7x_x7x_x7', { ...UA, 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' });
+  const f = html.match(/"followerCount":(\d+)/)?.[1];
+  if (f) next.tiktok.followers = Number(f); else console.warn('TikTok: followerCount not found');
+} catch (e) { console.warn('TikTok:', e.message); }
+
 // 変わった時だけ書く（updatedAt だけの変化ではコミットしない）
 const strip = (o) => JSON.stringify({ ...o, updatedAt: null });
 if (strip(prev) !== strip(next)) {
