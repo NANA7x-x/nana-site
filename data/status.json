@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:28:02.546Z",
+  "updatedAt": "2026-12-03T02:20:16.553Z",
   "youtube": {
     "live": false,
     "liveTitle": null,
@@ -10,7 +10,8 @@
     "members": null,
     "latestVideo": {
       "id": "dHYmVtKOqHg",
-      "title": "【OW】-8/50win-【NANA】"
+      "title": "【OW】-8/50win-【NANA】",
+      "published": "2026-10-25T21:37:05+00:00"
     }
   },
   "twitch": {
@@ -18,7 +19,8 @@
     "liveTitle": null,
     "viewers": null,
     "followers": 1,
-    "subs": null
+    "subs": null,
+    "latestVideo": null
   },
   "tiktok": {
     "followers": 1884
@@ -36,5 +38,12 @@
     "format": "🎈 CASUAL｜賞品なし・気軽に参加OK\n2027年最初のイベント！ゲームごとにVCを分けて、新年のあいさつをしながら好きな部屋で遊びまくる祭り。順位なし。\n当日はロビーのVCに集まって新年のあいさつをしたら、遊びたいゲームの部屋（VC）に移動して自由に遊ぶ会です。",
     "status": "募集中",
     "url": ""
+  },
+  "latest": {
+    "platform": "YouTube",
+    "title": "【OW】-8/50win-【NANA】",
+    "url": "https://www.youtube.com/watch?v=dHYmVtKOqHg",
+    "thumb": "https://i.ytimg.com/vi/dHYmVtKOqHg/maxresdefault.jpg",
+    "published": "2026-10-25T21:37:05+00:00"
   }
 }
