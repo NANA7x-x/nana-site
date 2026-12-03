@@ -674,7 +674,8 @@
     try {
       const d = await (await fetch(`./data/fanworks.json?t=${Date.now()}`, { cache: 'no-store' })).json();
       const items = (d.items || []).filter((it) => it && it.url);
-      if (!items.length) return;
+      const tags = (cfg.fanTags || []).filter(Boolean); const lead = $('[data-fan-lead]');
+      if (!items.length && !tags.length) return;
       const yt = (u) => (String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/) || [])[1];
       list.replaceChildren(...items.map((it) => {
         const li = document.createElement('li'); li.className = 'fan__item';
@@ -686,8 +687,10 @@
         const by = document.createElement('span'); by.className = 'fan__by'; by.textContent = it.author ? `by ${it.author}` : '';
         a.append(t, n, by); li.append(a); return li;
       }));
-      const tags = (cfg.fanTags || []).filter(Boolean); const lead = $('[data-fan-lead]');
-      if (lead && tags.length) lead.textContent = `作ってくれてありがとう！ ${tags.join('・')} を付けてくれたら見に行きます。`;
+      if (lead && tags.length) {
+        const tagLinks = tags.flatMap((t, i) => { const a = document.createElement('a'); a.href = `https://x.com/hashtag/${encodeURIComponent(t.replace(/^#/, ''))}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; return i ? ['・', a] : [a]; });
+        lead.replaceChildren(items.length ? '作ってくれてありがとう！ ファンアートは ' : 'ファンアートは ', ...tagLinks, items.length ? ' を付けてくれたら見に行きます。' : ' を付けてポストしてくれたら、見に行きます！');
+      }
       sec.hidden = false;
     } catch (e) {}
   })();
