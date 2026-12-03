@@ -28,7 +28,6 @@
       '<div class="nt-layer">' +
       '<div class="nt-shine"></div><div class="nt-shine nt-shine2"></div>' +
       '<div class="nt-band"><div class="nt-band-inner"></div></div>' +
-      '<div class="nt-lines"></div>' +
       "</div>" +
       '<div class="nt-center"><div class="nt-sign">Nana</div></div>';
     document.body.appendChild(overlay);
@@ -131,12 +130,10 @@
     const layer = ov.querySelector(".nt-layer");
     const sign = ov.querySelector(".nt-sign");
     const band = ov.querySelector(".nt-band");
-    const lines = ov.querySelector(".nt-lines");
 
-    // ラインと柄の帯は、遷移方向に合わせて斜めの向きを反転する
-    // （進む：右上→左下 ／ 戻る：左上→右下。光の流れも追随する）
+    // 柄の帯は、遷移方向に合わせて斜めの向きを反転する
+    // （進む：右上→左下 ／ 戻る：左上→右下）
     band.style.transform = `rotate(${28 * dir}deg)`;
-    lines.style.transform = `rotate(${28 * dir}deg)`;
 
     ov.classList.add("is-on");
 
