@@ -273,3 +273,6 @@ body, button, input, textarea, select, .btn, .sns a, .menu__now, .statusbar, .ba
 .way__plans { flex-wrap: wrap !important; }
 .way__plans .btn { flex: 1 1 6.5rem !important; min-width: 6.5rem; padding-inline: var(--space-2xs) !important; letter-spacing: 0 !important; white-space: nowrap; justify-content: center; }
 .nowrap { white-space: nowrap; }
+
+.qa__links { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-sm) 0 0; }
+.qa__links .btn { min-height: 40px; padding-inline: var(--space-md); }

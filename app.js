@@ -173,27 +173,28 @@
     sync();
   }
 
-  /* ---------- Q&A: answered ones only, three at random ---------- */
+  /* ---------- Q&A: よくある質問（data/faq.json）を上から順に ---------- */
   (async () => {
     const sec = $('[data-qa]'); if (!sec) return;
     try {
-      const r = await fetch(`./data/qa.json?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) return;
-      const pool = ((await r.json()).items || []).filter((x) => x.q && x.answer && String(x.answer).trim());
-      if (!pool.length) return;
-      const list = $('[data-qa-list]'); const more = $('[data-qa-more]');
-      const deal = () => {
-        const pick = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
-        list.replaceChildren(...pick.map((x, i) => {
-          const d = document.createElement('details'); d.className = 'qa__item'; if (i === 0) d.open = true;
-          const s = document.createElement('summary'); s.textContent = x.q;
-          const a = document.createElement('p'); a.className = 'qa__a'; a.textContent = x.answer;
-          d.append(s, a); return d;
-        }));
-      };
-      deal(); sec.hidden = false;
-      if (pool.length > 3) { more.hidden = false; more.addEventListener('click', deal); }
+      const r = await fetch(`./data/faq.json?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) return;
+      const items = ((await r.json()).items || []).filter((x) => x.q && x.a);
+      const list = $('[data-qa-list]');
+      list.replaceChildren(...items.map((x, i) => {
+        const d = document.createElement('details'); d.className = 'qa__item'; if (i === 0) d.open = true;
+        const s = document.createElement('summary'); s.textContent = x.q;
+        const a = document.createElement('p'); a.className = 'qa__a'; a.textContent = x.a;
+        d.append(s, a);
+        if (x.links?.length) {
+          const row = document.createElement('p'); row.className = 'qa__links';
+          x.links.forEach((l) => { const b = document.createElement('a'); b.className = 'btn btn--glass'; b.textContent = l.label; b.href = l.url; if (/^https?:/.test(l.url)) { b.target = '_blank'; b.rel = 'noopener'; } row.append(b); });
+          d.append(row);
+        }
+        return d;
+      }));
+      sec.hidden = false;
     } catch {}
-})();
+  })();
 
   /* ---------- sparkles: twinkling stars in the hero, a faint dust over the page, a trail behind the pointer ---------- */
   if (!reduce.matches) {
@@ -296,7 +297,10 @@
     const fallback = { openers: ['start'], nodes: { start: { say: 'なーにしてるの？', choices: [{ label: 'ページ見てた', next: 'bye' }] }, bye: { say: 'またね！', choices: [] } } };
     fetch('./data/talk.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : fallback).then((d) => { talk = d; }).catch(() => { talk = fallback; });
     let qaPool = [];
-    fetch('./data/qa.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : { items: [] }).then((d) => { qaPool = (d.items || []).filter((x) => x.answer); }).catch(() => {});
+    Promise.all([
+      fetch('./data/faq.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
+      fetch('./data/qa.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
+    ]).then(([f, d]) => { qaPool = [...(f.items || []).map((x) => ({ q: x.q, answer: x.a, keys: x.keys || [] })), ...(d.items || []).filter((x) => x.answer)]; });
     // find the closest answered question: keyword hits first, then shared two-letter pieces
     const bigrams = (s) => { const t = s.replace(/[\s？?！!。、,.]/g, '').toLowerCase(); const out = new Set(); for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2)); return out; };
     // find the closest answered question; words that appear in many questions count for little
@@ -323,7 +327,7 @@
       const hit = findAnswer(text);
       setTimeout(() => {
         if (hit) { type(hit.answer); addChoices([{ label: 'ほかにも聞く', next: 'ask' }, { label: 'またね', next: 'bye' }]); }
-        else { type(talk.nomatch || 'まだ答えを用意してないかも'); addChoices([{ label: 'お問い合わせ', href: (window.NANA_CONFIG?.links?.contact) || '#links' }, { label: 'Xで聞く', href: (window.NANA_CONFIG?.links?.x) || '#links' }, { label: 'ほかにも聞く', next: 'ask' }]); }
+        else { type(talk.nomatch || 'まだ答えを用意してないかも'); addChoices([{ label: 'XのDMで聞く', href: (window.NANA_CONFIG?.links?.x) || '#links' }, { label: 'ほかにも聞く', next: 'ask' }]); }
       }, 500);
     };
     const askForm = $('[data-ask]');

@@ -6,7 +6,7 @@ window.NANA_CONFIG = {
     twitch: "https://www.twitch.tv/nana_7x_x_",
     x: "https://x.com/7x_x7x_x7",
     tiktok: "https://www.tiktok.com/@7x_x7x_x7x_x7",
-    contact: "https://forms.gle/y216PBJ9br1rKeBdA",
+    contact: "https://x.com/7x_x7x_x7",   // 依頼・問い合わせは XのDM
     pgDiscord: "https://discord.gg/gUxwKkU7ua",
     pgSite: "https://nana7x-x.github.io/playgame-site/", // PG公式HP（URLを確認してください）
     fanbox: "https://x-x7x-x7x-x.fanbox.cc/",            // 継続支援：pixivFANBOXのページURL（例 https://xxxx.fanbox.cc/）
