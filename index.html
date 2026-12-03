@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="./style.css?v=202612031256">
-<link rel="stylesheet" href="./mood.css?v=202612031256">
-<link rel="stylesheet" href="./transition.css?v=202612031256">
+<link rel="stylesheet" href="./style.css?v=202612031809">
+<link rel="stylesheet" href="./mood.css?v=202612031809">
+<link rel="stylesheet" href="./transition.css?v=202612031809">
 <link rel="icon" href="./assets/favicon.png">
 <script>(()=>{const d=document.documentElement;d.classList.add('js');try{const t=localStorage.getItem('nana-theme')||'dark';d.dataset.theme=t}catch(e){d.dataset.theme='dark'}try{if(!sessionStorage.getItem('nana-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');if(localStorage.getItem('nana-visited'))d.classList.add('intro--quick');localStorage.setItem('nana-visited','1');sessionStorage.setItem('nana-seen','1')}}catch(e){}})()</script>
 </head>
@@ -303,9 +303,9 @@
   </form>
 </div>
 
-<script src="./config.js?v=202612031256"></script>
-<script src="./transition.js?v=202612031256"></script>
-<script src="./app.js?v=202612031256"></script>
+<script src="./config.js?v=202612031809"></script>
+<script src="./transition.js?v=202612031809"></script>
+<script src="./app.js?v=202612031809"></script>
 <script>(()=>{const c=(window.NANA_CONFIG||{}).goatcounter;if(!c)return;window.goatcounter={path:(p)=>location.pathname+(location.hash&&location.hash!=='#home'?location.hash:'')};const s=document.createElement('script');s.async=true;s.dataset.goatcounter=`https://${c}.goatcounter.com/count`;s.src='https://gc.zgo.at/count.js';document.head.append(s);addEventListener('hashchange',()=>window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash}))})()</script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
