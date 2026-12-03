@@ -378,3 +378,16 @@ body.is-peeking .peek-call { opacity: 0; pointer-events: none; }
 .thanks span { display: block; font-style: italic; font-size: var(--text-sm); color: var(--color-muted); }
 .shell { grid-template-areas: "bar" "view" "thanks" "status" !important; }
 .thanks { grid-area: thanks; }
+
+/* which platform, and when */
+.onair__meta { font: 500 var(--text-sm)/1.6 var(--font-mincho); color: var(--color-accent); letter-spacing: 0.06em; margin-bottom: var(--space-2xs, 4px); }
+.onair__meta:empty { display: none; }
+
+/* iPhone Safari paints images inside a flipped face on their own layer and ignores
+   backface-visibility, so the art lingered. Hide each face exactly at the halfway point. */
+.pcard__face * { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.pcard__front { transition: visibility 0s linear 350ms; }
+.pcard__back { visibility: hidden; transition: visibility 0s linear 350ms; }
+.pcard.is-flipped .pcard__front { visibility: hidden; }
+.pcard.is-flipped .pcard__back { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .pcard__front, .pcard__back { transition: none; } }

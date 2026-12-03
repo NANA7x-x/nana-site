@@ -97,11 +97,20 @@
     if (onair) onair.classList.toggle('is-live', !!live);
     const badge = $('[data-onair-badge]'); if (badge) badge.textContent = live ? '配信中' : '最新の動画';
     if (live && live.liveTitle) { $('[data-latest-title]').textContent = live.liveTitle; if (live.liveUrl) { const l = $('[data-latest-link]'); l.href = live.liveUrl; } }
-    const v = live && s.youtube?.live && s.youtube.liveVideoId ? { id: s.youtube.liveVideoId, title: s.youtube.liveTitle } : s.youtube?.latestVideo;
-    if (v?.id && window.hallmarkSlots) {
-      window.hallmarkSlots({ latest: { src: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, alt: v.title || '最新の動画' } });
-      const link = $('[data-latest-link]'); link.href = `https://www.youtube.com/watch?v=${v.id}`; link.target = '_blank'; link.rel = 'noopener';
-      if (!live) $('[data-latest-title]').textContent = v.title || '最新の動画';
+    const lv = s.latest || (s.youtube?.latestVideo?.id ? { platform: 'YouTube', title: s.youtube.latestVideo.title, url: `https://www.youtube.com/watch?v=${s.youtube.latestVideo.id}`, thumb: `https://i.ytimg.com/vi/${s.youtube.latestVideo.id}/maxresdefault.jpg`, published: s.youtube.latestVideo.published } : null);
+    const v = s.youtube?.live && s.youtube.liveVideoId
+      ? { platform: 'YouTube', title: s.youtube.liveTitle, url: s.youtube.liveUrl, thumb: `https://i.ytimg.com/vi/${s.youtube.liveVideoId}/maxresdefault.jpg` }
+      : s.twitch?.live ? { platform: 'Twitch', title: s.twitch.liveTitle, url: cfg.links?.twitch, thumb: lv?.thumb } : lv;
+    if (v) {
+      if (v.thumb && window.hallmarkSlots) window.hallmarkSlots({ latest: { src: v.thumb, alt: v.title || '最新の動画' } });
+      const link = $('[data-latest-link]'); if (v.url) link.href = v.url; link.target = '_blank'; link.rel = 'noopener'; link.dataset.link = v.platform.toLowerCase();
+      $('[data-latest-title]').textContent = v.title || '最新の動画';
+      const meta = $('[data-latest-meta]');
+      if (meta) {
+        if (live) meta.textContent = `${v.platform}で配信中`;
+        else if (v.published) { const d = new Date(v.published); meta.textContent = `${v.platform}　${d.toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' })} 投稿`; }
+        else meta.textContent = v.platform;
+      }
     }
     const up = $('[data-updated]');
     if (up) up.textContent = s.updatedAt

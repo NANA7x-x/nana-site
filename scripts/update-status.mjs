@@ -55,7 +55,7 @@ try {
   if (channelId) {
     const rss = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
     const entry = rss.split('<entry>')[1];
-    if (entry) next.youtube.latestVideo = { id: entry.match(/<yt:videoId>([\w-]{11})</)?.[1] || null, title: unesc(entry.match(/<title>([^<]*)<\/title>/)?.[1]) || null };
+    if (entry) next.youtube.latestVideo = { id: entry.match(/<yt:videoId>([\w-]{11})</)?.[1] || null, title: unesc(entry.match(/<title>([^<]*)<\/title>/)?.[1]) || null, published: entry.match(/<published>([^<]+)</)?.[1] || null };
   }
 } catch (e) { console.warn('YouTube:', e.message, e.cause?.code || '', e.cause?.message || ''); }
 
@@ -72,6 +72,11 @@ if (cid && secret) {
     next.twitch.liveTitle = stream?.title || null;
     next.twitch.viewers = stream?.viewer_count ?? null;
     if (user) { const f = await tw(`channels/followers?broadcaster_id=${user.id}`); if (typeof f.total === 'number') next.twitch.followers = f.total; }
+    // 最新のアーカイブ（配信のあと残る動画）
+    if (user) {
+      const vod = (await tw(`videos?user_id=${user.id}&first=1&sort=time`)).data?.[0];
+      next.twitch.latestVideo = vod ? { title: vod.title || null, url: vod.url, thumb: (vod.thumbnail_url || '').replace('%{width}', '1280').replace('%{height}', '720') || null, published: vod.created_at || null } : null;
+    }
   } catch (e) { console.warn('Twitch:', e.message); }
 } else {
   console.log('Twitch: TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET が未設定なのでスキップ');
@@ -113,6 +118,16 @@ try {
   next.pg = pick;
   if (!pick) console.log('PG: 予定のイベントなし');
 } catch (e) { console.warn('PG:', e.message); }
+
+// いちばん新しい動画（YouTube と Twitch のうち新しい方）
+{
+  const yt = next.youtube?.latestVideo, tv = next.twitch?.latestVideo;
+  const c = [
+    yt?.id && { platform: 'YouTube', title: yt.title, url: `https://www.youtube.com/watch?v=${yt.id}`, thumb: `https://i.ytimg.com/vi/${yt.id}/maxresdefault.jpg`, published: yt.published },
+    tv?.url && { platform: 'Twitch', ...tv },
+  ].filter(Boolean).sort((a, b) => String(b.published || '').localeCompare(String(a.published || '')));
+  next.latest = c[0] || null;
+}
 
 // 変わった時だけ書く（updatedAt だけの変化ではコミットしない）
 const strip = (o) => JSON.stringify({ ...o, updatedAt: null });
