@@ -71,7 +71,7 @@
     if (pill) { pill.hidden = !liveOn.length; $('[data-live-pill-text]').textContent = liveOn.length ? `${liveOn.join('と')}で配信中` : ''; }
 
     // ホームのボタン：登録者数・フォロワー数（取れた時だけ）。メンバー／サブスクの人数も入れば並べる
-    const counts = { youtube: [['登録者', s.youtube?.subscribers], ['メンバー', s.youtube?.members]], twitch: [['フォロワー', s.twitch?.followers], ['サブスク', s.twitch?.subs]] };
+    const counts = { youtube: [['登録者', s.youtube?.subscribers], ['メンバー', s.youtube?.members]], twitch: [['フォロワー', s.twitch?.followers], ['サブスク', s.twitch?.subs]], tiktok: [['フォロワー', s.tiktok?.followers]], x: [['フォロワー', s.x?.followers]] };
     Object.entries(counts).forEach(([k, rows]) => {
       const b = $(`.kv__actions [data-link="${k}"]`); if (!b) return;
       let box = $('.btn__count', b); const have = rows.filter(([, n]) => typeof n === 'number');
