@@ -372,3 +372,9 @@ body.is-peeking .peek-call { opacity: 0; pointer-events: none; }
 .nbub__say { white-space: pre-line; }
 .nbub.is-thanks .nbub__form, .nbub.is-thanks .nbub__you { display: none; }
 .nbub.is-thanks .nbub__say { margin-bottom: 0; }
+
+/* the last words on every page */
+.thanks { margin: var(--space-3xl) auto var(--space-xl); padding: 0 var(--gutter); text-align: center; font: 500 var(--text-md)/1.8 var(--font-mincho); color: var(--color-ink-2); }
+.thanks span { display: block; font-style: italic; font-size: var(--text-sm); color: var(--color-muted); }
+.shell { grid-template-areas: "bar" "view" "thanks" "status" !important; }
+.thanks { grid-area: thanks; }

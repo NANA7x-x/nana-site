@@ -382,16 +382,6 @@
       chara.addEventListener('keydown', (e) => { if (e.target !== chara) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('hero', 'わっ、呼んだ？どうしたの？'); } });
     }
     call?.addEventListener('click', () => (mode === 'corner' ? close() : open('corner')));
-    // ページの一番下まで見た時に1回だけ
-    const foot = $('.statusbar');
-    if (foot && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((ents) => {
-        if (!ents.some((x) => x.isIntersecting) || mode || document.documentElement.classList.contains('menu-open')) return;
-        let seen = false; try { seen = sessionStorage.getItem('nana-bottom') === '1'; sessionStorage.setItem('nana-bottom', '1'); } catch {}
-        io.disconnect(); if (!seen) setTimeout(() => open('corner', '最後まで見てくれてありがとう！\nThank you for watching till the end!', { thanks: true }), 400);
-      }, { threshold: 0.9 });
-      setTimeout(() => io.observe(foot), 1500);
-    }
   }
 
   /* ---------- light and dark ---------- */
