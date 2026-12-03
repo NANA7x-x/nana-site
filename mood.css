@@ -321,3 +321,45 @@ body, button, input, textarea, select, .btn, .sns a, .menu__now, .statusbar, .ba
 body.is-peeking .peek-call { opacity: 0; pointer-events: none; }
 :root.menu-open .peek-call { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .peek-call { transition: none; } }
+
+/* ===== Nanaに聞く：吹き出し ===== */
+.nbub { position: fixed; z-index: 70; width: min(320px, calc(100vw - 32px)); padding: var(--space-md) var(--space-md) var(--space-md); background: var(--color-paper); border: 1px solid var(--color-line); outline: 1px solid var(--color-line-soft); outline-offset: -6px; color: var(--color-ink); box-shadow: 0 18px 40px -20px color-mix(in oklab, var(--color-shadow) 70%, transparent); animation: nbub-in 320ms cubic-bezier(.2,.9,.3,1.2) both; }
+.nbub[hidden] { display: none; }
+.nbub[data-mode="corner"] { right: calc(min(36vw, 380px) * 0.62 + var(--space-md)); bottom: 22vh; }
+.nbub[data-mode="hero"] { position: absolute; left: -4%; top: 6%; }
+.nbub::after { content: ""; position: absolute; width: 14px; height: 14px; background: var(--color-paper); border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.nbub[data-mode="corner"]::after { right: -8px; bottom: 28px; transform: rotate(-45deg); }
+.nbub[data-mode="hero"]::after { right: 28px; bottom: -8px; transform: rotate(45deg); }
+.nbub__close { position: absolute; top: var(--space-2xs); right: var(--space-2xs); display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: var(--color-muted); cursor: pointer; }
+.nbub__close:hover { color: var(--color-ink); }
+.nbub__close:focus-visible, .nbub__input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.nbub__say { margin: 0 var(--space-lg) var(--space-sm) 0; font: 500 var(--text-md)/1.8 var(--font-mincho); min-height: 1.8em; }
+.nbub__you { margin: 0 var(--space-lg) var(--space-2xs) 0; font-size: var(--text-xs); color: var(--color-muted); }
+.nbub__you::before { content: "あなた："; }
+.nbub__form { display: flex; gap: var(--space-xs); }
+.nbub__input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-line); background: transparent; color: var(--color-ink); font: 400 var(--text-sm)/1 var(--font-mincho); }
+.nbub__form .btn { min-height: 44px; padding-inline: var(--space-md); }
+.home__chara.is-talking .kv__tilt { animation: nana-talk 1.6s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes nana-talk { to { transform: rotate(-2.5deg) translateY(-4px); } }
+@keyframes nbub-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+.peek-call.is-hidden { opacity: 0; pointer-events: none; }
+/* 消える時：ホログラムが崩れる */
+.nbub.is-leaving, .peek.is-leaving .peek__art { animation: holo-out 540ms steps(1, end) forwards; }
+.nbub.is-leaving::before, .peek.is-leaving::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-accent) 35%, transparent) 0 2px, transparent 2px 5px); mix-blend-mode: screen; animation: holo-scan 540ms linear forwards; }
+@keyframes holo-out {
+  0% { opacity: 1; clip-path: inset(0); filter: none; transform: none; }
+  15% { clip-path: inset(0 0 62% 0); transform: translateX(6px) skewX(-6deg); filter: hue-rotate(70deg) saturate(2); }
+  30% { clip-path: inset(48% 0 12% 0); transform: translateX(-8px); filter: hue-rotate(160deg) brightness(1.5); opacity: .9; }
+  45% { clip-path: inset(20% 0 44% 0); transform: translateX(10px) skewX(8deg); opacity: .75; }
+  60% { clip-path: inset(66% 0 4% 0); transform: translateX(-4px); filter: hue-rotate(260deg) brightness(1.8); opacity: .55; }
+  75% { clip-path: inset(38% 0 38% 0); transform: scaleX(1.12); opacity: .35; }
+  90% { clip-path: inset(49% 0 49% 0); transform: scaleX(1.3); opacity: .2; }
+  100% { clip-path: inset(50% 0 50% 0); opacity: 0; }
+}
+@keyframes holo-scan { from { transform: translateY(-20%); opacity: 1; } to { transform: translateY(20%); opacity: 0; } }
+@media (max-width: 40rem) {
+  .nbub[data-mode="corner"] { right: var(--space-sm); bottom: calc(46vw + 110px); }
+  .nbub[data-mode="corner"]::after { right: 40px; bottom: -8px; transform: rotate(45deg); }
+  .nbub[data-mode="hero"] { left: 2%; top: 2%; width: min(280px, 88vw); }
+}
+@media (prefers-reduced-motion: reduce) { .nbub { animation: none; } .home__chara.is-talking .kv__tilt { animation: none; } }

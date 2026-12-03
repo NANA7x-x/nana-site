@@ -250,13 +250,15 @@
 
 <div class="wipe" aria-hidden="true"><i></i><i></i></div>
 <button class="peek-call" type="button" data-peek-call aria-label="Nanaと話す"><img src="./assets/nana-icon.jpg" width="56" height="56" alt=""></button>
-<div class="peek" data-peek aria-hidden="true">
-  <div class="peek__bubble glass" role="dialog" aria-label="NANAとおしゃべり">
-    <button class="peek__close" type="button" data-peek-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-    <p class="peek__say" data-say aria-live="polite"></p>
-    <div class="peek__choices" data-choices></div>
-  </div>
-  <img class="peek__art" data-peek-art src="./assets/nana-cutout.webp" width="1200" height="1200" alt="">
+<div class="peek" data-peek aria-hidden="true"><img class="peek__art" src="./assets/nana-cutout.webp" width="1200" height="1200" alt=""></div>
+<div class="nbub" data-nbub role="dialog" aria-label="Nanaに聞く" hidden>
+  <button class="nbub__close" type="button" data-nbub-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <p class="nbub__you" data-nbub-you hidden></p>
+  <p class="nbub__say" data-nbub-say aria-live="polite">どうしたの？</p>
+  <form class="nbub__form" data-nbub-form>
+    <input class="nbub__input" type="text" maxlength="80" placeholder="ここに書いてね" aria-label="Nanaに聞きたいこと" autocomplete="off">
+    <button class="btn" type="submit">聞く</button>
+  </form>
 </div>
 
 <script src="./config.js"></script>

@@ -296,124 +296,97 @@
     requestAnimationFrame(lean);
   }
 
-  /* ---------- the peek: when the page sits still, NANA leans in, tilts her head and talks ---------- */
-  const peek = $('[data-peek]');
-  if (peek) {
-    const say = $('[data-say]', peek), choices = $('[data-choices]', peek), art = $('[data-peek-art]', peek);
-    let talk = null, idle, on = false, talking = false, typing;
-    const fallback = { openers: ['start'], nodes: { start: { say: 'なーにしてるの？', choices: [{ label: 'ページ見てた', next: 'bye' }] }, bye: { say: 'またね！', choices: [] } } };
-    fetch('./data/talk.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : fallback).then((d) => { talk = d; }).catch(() => { talk = fallback; });
-    let qaPool = [];
+  /* ---------- Nanaに聞く：「どうしたの？」の吹き出し。立ち絵を押すと立ち絵がしゃべり、右下の小窓だと右下からのぞき込む ---------- */
+  const bub = $('[data-nbub]'), peek = $('[data-peek]');
+  if (bub && peek) {
+    const sayEl = $('[data-nbub-say]', bub), youEl = $('[data-nbub-you]', bub), form = $('[data-nbub-form]', bub), inp = $('input', form);
+    const chara = $('.home__chara'), call = $('[data-peek-call]'), home = $('#home');
+    let mode = null, typing = 0, leaving = 0;
+    let qaPool = [], df = null, nomatch = 'それはまたこんどね。どうしても気になったら、XのDMで聞いてみて', greet = 'やほー！どうしたの？';
+    fetch('./data/talk.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : {}).then((t) => { if (t.nomatch) nomatch = t.nomatch; if (t.greet) greet = t.greet; }).catch(() => {});
     Promise.all([
       fetch('./data/faq.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
       fetch('./data/qa.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
-    ]).then(([f, d]) => { qaPool = [...(f.items || []).map((x) => ({ q: x.q, answer: x.a, keys: x.keys || [] })), ...(d.items || []).filter((x) => x.answer)]; });
-    // find the closest answered question: keyword hits first, then shared two-letter pieces
-    const bigrams = (s) => { const t = s.replace(/[\s？?！!。、,.]/g, '').toLowerCase(); const out = new Set(); for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2)); return out; };
-    // find the closest answered question; words that appear in many questions count for little
-    let df = null;
+    ]).then(([f, d]) => { qaPool = [...(f.items || []).map((x) => ({ q: x.q, answer: x.a, keys: x.keys || [], faq: true })), ...(d.items || []).filter((x) => x.answer)]; df = null; });
+    // いちばん近い質問を探す：キーワードが当たれば強く、よく出る2文字は弱く数える
     const pieces = (s) => { const t = s.replace(/[\s？?！!。、,.・「」『』（）()]/g, '').toLowerCase(); const out = new Set(); for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2)); return out; };
     const findAnswer = (text) => {
+      if (!qaPool.length) return null;
       if (!df) { df = new Map(); qaPool.forEach((it) => { it._p = pieces(it.q); it._p.forEach((b) => df.set(b, (df.get(b) || 0) + 1)); }); }
-      const q = text.toLowerCase(); const qp = pieces(text); const N = qaPool.length || 1;
+      const q = text.toLowerCase(); const qp = pieces(text); const N = qaPool.length;
       let best = null, score = 0;
       qaPool.forEach((it) => {
         let s = 0;
-        (it.keys || []).forEach((k) => { const kk = String(k).toLowerCase(); if (kk && q.includes(kk)) s += 4 + kk.length * 0.5; });
+        let keyHit = false;
+        (it.keys || []).forEach((k) => { const kk = String(k).toLowerCase(); if (kk && q.includes(kk)) { s += 4 + kk.length * 0.5; keyHit = true; } });
+        if (it.faq && keyHit) s += 10; // よくある質問のキーワードに当たったら優先
         qp.forEach((b) => { if (it._p.has(b)) s += Math.log(N / (df.get(b) || 1)); });
-        const cover = [...it._p].filter((b) => qp.has(b)).length / Math.max(1, it._p.size);
-        s += cover * 4;
+        s += [...it._p].filter((b) => qp.has(b)).length / Math.max(1, it._p.size) * 4;
         if (s > score) { score = s; best = it; }
       });
       return score >= 7 ? best : null;
     };
-    const ask = (text) => {
-      const echo = document.createElement('p'); echo.className = 'peek__you'; echo.textContent = text;
-      choices.replaceChildren(echo);
-      if (/^(こんにち|こんばん|おはよ|やほ|はじめまして|hello|hi\b|hey)/i.test(text.trim())) { setTimeout(() => { type(talk.greet || 'やほー'); addChoices([{ label: '聞いてみる', next: 'ask' }, { label: 'またね', next: 'bye' }]); }, 500); return; }
-      const hit = findAnswer(text);
-      setTimeout(() => {
-        if (hit) { type(hit.answer); addChoices([{ label: 'ほかにも聞く', next: 'ask' }, { label: 'またね', next: 'bye' }]); }
-        else { type(talk.nomatch || 'まだ答えを用意してないかも'); addChoices([{ label: 'XのDMで聞く', href: (window.NANA_CONFIG?.links?.x) || '#links' }, { label: 'ほかにも聞く', next: 'ask' }]); }
-      }, 500);
-    };
+    const reply = (text) => /^(こんにち|こんばん|おはよ|やほ|はじめまして|hello|hi\b|hey)/i.test(text.trim()) ? greet : (findAnswer(text)?.answer || nomatch);
+    // Q&Aページの「NANAに聞く」欄も同じ答えを使う
     const askForm = $('[data-ask]');
     if (askForm) {
-      const out = $('[data-ask-answer]', askForm), inp = $('input', askForm);
+      const out = $('[data-ask-answer]', askForm), ai = $('input', askForm);
       askForm.addEventListener('submit', (e) => {
-        e.preventDefault(); const v = inp.value.trim(); if (!v) return;
+        e.preventDefault(); const v = ai.value.trim(); if (!v) return;
         const you = document.createElement('span'); you.className = 'peek__you'; you.textContent = v;
-        const hit = /^(こんにち|こんばん|おはよ|やほ|はじめまして)/.test(v) ? { answer: talk?.greet || 'やほー' } : findAnswer(v);
-        const a = document.createElement('span'); a.style.display = 'block'; a.textContent = hit ? hit.answer : (talk?.nomatch || 'それはまたこんどね');
-        out.replaceChildren(you, a); inp.select();
+        const a = document.createElement('span'); a.style.display = 'block'; a.textContent = reply(v);
+        out.replaceChildren(you, a); ai.select();
       });
     }
-    const addChoices = (list) => {
-      list.forEach((c, i) => {
-        const b = document.createElement(c.href ? 'a' : 'button'); b.className = i ? 'btn btn--glass' : 'btn'; b.textContent = c.label;
-        if (c.href) { b.href = c.href === '{live}' ? (window.__nanaLive || '#now') : c.href; if (/^https?:/.test(c.href)) { b.target = '_blank'; b.rel = 'noopener'; } b.addEventListener('click', () => setTimeout(hide, 200)); } else { b.type = 'button'; b.addEventListener('click', () => show(c.next)); }
-        choices.append(b);
-      });
-    };
-    const nudge = (onOff) => $$('[data-nudge]').forEach((n) => { const r = n.getBoundingClientRect(); n.classList.toggle('is-near', onOff && r.bottom > innerHeight * 0.35 && r.top < innerHeight && r.right > innerWidth * 0.55); });
     const type = (text) => {
-      clearInterval(typing); say.textContent = ''; say.classList.add('is-typing'); let i = 0; const chars = [...text];
-      if (reduce.matches) { say.textContent = text; say.classList.remove('is-typing'); return; }
-      typing = setInterval(() => { say.textContent += chars[i++] || ''; if (i >= chars.length) { clearInterval(typing); say.classList.remove('is-typing'); } }, 55);
+      clearInterval(typing); if (reduce.matches) { sayEl.textContent = text; return; }
+      sayEl.textContent = ''; const chars = [...text]; let i = 0;
+      typing = setInterval(() => { sayEl.textContent += chars[i++] || ''; if (i >= chars.length) clearInterval(typing); }, 45);
     };
-    const show = (key) => {
-      if (key === 'bye' && talk?.nodes?.nightbye) { const h = new Date().getHours(); if (h >= 22 || h < 4) key = 'nightbye'; }
-      const node = talk?.nodes?.[key]; if (!node) return hide();
-      type(node.say); choices.replaceChildren();
-      if (node.input) {
-        const f = document.createElement('form'); f.className = 'peek__form';
-        const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 80; inp.placeholder = '例：好きな食べものは？'; inp.setAttribute('aria-label', 'NANAに聞きたいこと'); inp.className = 'peek__input';
-        const send = document.createElement('button'); send.type = 'submit'; send.className = 'btn'; send.textContent = '聞く';
-        f.append(inp, send); choices.append(f);
-        f.addEventListener('submit', (e) => { e.preventDefault(); const v = inp.value.trim(); if (v) ask(v); });
-        setTimeout(() => inp.focus({ preventScroll: true }), 300);
-        return;
-      }
-      addChoices(node.choices || []);
-      if (!node.input && (!node.choices || !node.choices.length)) setTimeout(hide, 1800);
-    };
-    const open = (start) => {
-      if (document.hidden || on || !talk) return; on = true; talking = true;
-      nudge(true); peek.classList.add('is-on'); peek.setAttribute('aria-hidden', 'false'); document.body.classList.add('is-peeking');
-      const h = new Date().getHours(); const first = window.__nanaLive && talk.nodes.live ? 'live' : (talk.morning && h >= 5 && h < 10 ? talk.morning : talk.openers[(Math.random() * talk.openers.length) | 0]);
-      setTimeout(() => { peek.classList.add('is-talking'); show(typeof start === 'string' && talk.nodes[start] ? start : first); }, 650);
-    };
-    function hide() {
-      if (!on) return; on = false; talking = false; clearInterval(typing);
-      peek.classList.remove('is-on', 'is-talking'); peek.setAttribute('aria-hidden', 'true'); document.body.classList.remove('is-peeking'); nudge(false);
-      wake();
-    }
-    // 放置で出てくるのは止めた（呼び出す方法は別で考え中）。open() はそのまま残してある
-    function wake() { clearTimeout(idle); }
-    const activity = () => { if (!on) wake(); };
-    ['pointermove', 'scroll', 'keydown', 'touchstart', 'wheel'].forEach((ev) => addEventListener(ev, activity, { passive: true }));
-    $('[data-peek-close]', peek).addEventListener('click', hide);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) hide(); });
-    art.addEventListener('click', () => { art.classList.remove('is-wobble'); void art.offsetWidth; art.classList.add('is-wobble'); if (talk) show(talk.openers[(Math.random() * talk.openers.length) | 0]); });
-    wake();
+    // 右下の小窓モードで、ホームの立ち絵が見えている時は右下の立ち絵を出さない
+    let heroSeen = false;
+    const syncArt = () => peek.classList.toggle('is-on', mode === 'corner' && !(heroSeen && home?.classList.contains('is-active')));
+    if (chara && 'IntersectionObserver' in window) new IntersectionObserver((es) => { heroSeen = es.some((x) => x.isIntersecting); syncArt(); }, { threshold: 0.25 }).observe(chara);
+    addEventListener('hashchange', () => setTimeout(syncArt, 350));
 
-    // 呼び出し方は3つ：ホームの立ち絵を押す／右下のボタン／ページの一番下まで見たとき（1回だけ）
-    const chara = $('.home__chara');
+    const open = (where, first) => {
+      clearTimeout(leaving); bub.classList.remove('is-leaving'); peek.classList.remove('is-leaving');
+      mode = where;
+      if (where === 'hero' && chara) { chara.append(bub); chara.classList.add('is-talking'); } else { document.body.append(bub); chara?.classList.remove('is-talking'); }
+      bub.dataset.mode = where; bub.hidden = false; youEl.hidden = true; inp.value = '';
+      syncArt(); call?.classList.toggle('is-hidden', where === 'corner');
+      type(first || (window.__nanaLive ? 'いま配信してるよ！どうしたの？' : 'どうしたの？'));
+      setTimeout(() => inp.focus({ preventScroll: true }), 250);
+    };
+    const close = () => {
+      if (!mode) return; const was = mode; mode = null; clearInterval(typing);
+      const done = () => { bub.hidden = true; bub.classList.remove('is-leaving'); peek.classList.remove('is-leaving', 'is-on'); chara?.classList.remove('is-talking'); call?.classList.remove('is-hidden'); };
+      if (reduce.matches) return done();
+      bub.classList.add('is-leaving'); if (was === 'corner') peek.classList.add('is-leaving');
+      leaving = setTimeout(done, 560);
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); const v = inp.value.trim(); if (!v) return;
+      youEl.textContent = v; youEl.hidden = false; inp.value = '';
+      setTimeout(() => type(reply(v)), 250);
+    });
+    $('[data-nbub-close]', bub).addEventListener('click', (e) => { e.stopPropagation(); close(); });
+    bub.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode) close(); });
+
     if (chara) {
       chara.setAttribute('role', 'button'); chara.tabIndex = 0; chara.setAttribute('aria-label', 'Nanaと話す');
-      chara.addEventListener('click', (e) => { if (e.target.closest('a, button')) return; open('tap'); });
-      chara.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('tap'); } });
+      chara.addEventListener('click', (e) => { if (e.target.closest('[data-nbub], a, button')) return; if (mode !== 'hero') open('hero', 'わっ、呼んだ？どうしたの？'); });
+      chara.addEventListener('keydown', (e) => { if (e.target !== chara) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('hero', 'わっ、呼んだ？どうしたの？'); } });
     }
-    const call = $('[data-peek-call]');
-    if (call) call.addEventListener('click', () => (on ? hide() : open()));
+    call?.addEventListener('click', () => (mode === 'corner' ? close() : open('corner')));
+    // ページの一番下まで見た時に1回だけ
     const foot = $('.statusbar');
     if (foot && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((ents) => {
-        if (!ents.some((x) => x.isIntersecting)) return;
-        let seen = false; try { seen = sessionStorage.getItem('nana-bottom') === '1'; } catch {}
-        if (seen || on || document.documentElement.classList.contains('menu-open')) return;
-        try { sessionStorage.setItem('nana-bottom', '1'); } catch {}
-        io.disconnect(); setTimeout(() => open('bottom'), 500);
+        if (!ents.some((x) => x.isIntersecting) || mode || document.documentElement.classList.contains('menu-open')) return;
+        let seen = false; try { seen = sessionStorage.getItem('nana-bottom') === '1'; sessionStorage.setItem('nana-bottom', '1'); } catch {}
+        io.disconnect(); if (!seen) setTimeout(() => open('corner', '最後まで見てくれてありがとう！どうしたの？'), 400);
       }, { threshold: 0.9 });
       setTimeout(() => io.observe(foot), 1500);
     }
